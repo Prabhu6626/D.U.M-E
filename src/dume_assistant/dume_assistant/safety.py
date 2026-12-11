@@ -29,6 +29,8 @@ class Safety(Node):
         self.resetting=False
         self.last_switch=None
         self.verify_stop=None
+        self.stop_poll=0.
+        self.stop_confirmed=0.
         self.switched=False
         self.last_try=0.
         self.health_query=None
@@ -65,9 +67,13 @@ class Safety(Node):
         age=(self.get_clock().now().nanoseconds-nanos(msg.header.stamp))*1e-9
         if not -.02<=age<=.30: return
         with self.lock:
-            self.state=dict(zip(msg.name,msg.position))
-            self.velocity=dict(zip(msg.name,msg.velocity))
-            self.jtime=time.monotonic()
+            self.state = dict(zip(msg.name, msg.position))
+            self.velocity = dict(zip(msg.name, msg.velocity))
+            expected = self.spec['limits']
+            complete = (len(msg.name) == len(set(msg.name)) == len(msg.position) == len(msg.velocity)
+                        and all(math.isfinite(self.state.get(j, math.nan))
+                                and math.isfinite(self.velocity.get(j, math.nan)) for j in expected))
+            self.jtime = time.monotonic() if complete else 0.
 
     def scan_cb(self,msg):
         age=(self.get_clock().now().nanoseconds-nanos(msg.header.stamp))*1e-9
@@ -93,12 +99,16 @@ class Safety(Node):
         self.ready=False
         self.reason=reason
         self.switched=False
+        self.stop_confirmed=0.
+        self.stop_poll=0.
+        if self.verify_stop is not None:
+            self.listing.remove_pending_request(self.verify_stop)
+            self.verify_stop=None
         self.last_velocity=0.
         self.emit(0.,0.)
         if self.switch.service_is_ready():
             self.last_try=time.monotonic()
             self.last_switch=self.switch_request([],ACTUATORS,False)
-            self.verify_stop=None
 
     def stop(self,req,response):
         with self.lock: self.latch('Operator stop')
@@ -137,20 +147,20 @@ class Safety(Node):
     def reset(self,req,res):
         with self.lock:
             if self.ready: res.success=True; res.message='READY'; return res
-            if self.resetting or not self.switched or not self.recent() or self.mode!='IDLE':
+            if (self.resetting or not self.switched or time.monotonic()-self.stop_confirmed>1.2
+                    or self.last_switch is not None or not self.recent() or self.mode!='IDLE'):
                 res.message='Requires fresh idle supervisor, joint feedback and completed stop'; return res
             version=self.generation
             self.resetting=True
         try:
             before=self.result(self.listing.call_async(ListControllers.Request()))
             states={c.name:c.state for c in before.controller}
-            if any(states.get(c) not in ('active','inactive') for c in ACTUATORS): raise ValueError('Controllers unavailable')
-            missing=[c for c in ACTUATORS if states[c]=='inactive']
+            if any(states.get(c)!='inactive' for c in ACTUATORS): raise ValueError('Expected four inactive controllers')
             with self.lock:
                 if version!=self.generation or not self.recent() or self.mode!='IDLE':
                     raise ValueError('Recovery superseded before activation')
-                activation=self.switch_request(missing,[],True) if missing else None
-            if activation and not self.result(activation).ok: raise ValueError('Controller activation failed')
+                activation=self.switch_request(ACTUATORS,[],True)
+            if not self.result(activation).ok: raise ValueError('Controller activation failed')
             after=self.result(self.listing.call_async(ListControllers.Request()))
             if not set(ACTUATORS)<=set(c.name for c in after.controller if c.state=='active'): raise ValueError('Controller activation incomplete')
             with self.lock:
@@ -166,6 +176,43 @@ class Safety(Node):
         finally:
             with self.lock: self.resetting=False
         return res
+
+    def observe_stop(self, now):
+        # The controllers can be inactive before our first switch (normal
+        # startup), or can change after a previous stop acknowledgement.
+        if self.last_switch is not None:
+            if self.last_switch.done():
+                self.last_switch = None
+            elif now - self.last_try > 3.:
+                self.switch.remove_pending_request(self.last_switch)
+                self.last_switch = None
+            else:
+                return
+            self.stop_poll = 0.
+        if self.verify_stop is not None:
+            if self.verify_stop.done():
+                try:
+                    states = {c.name: c.state for c in self.verify_stop.result().controller}
+                except Exception:
+                    states = {}
+                self.verify_stop = None
+                self.switched = all(states.get(c) == 'inactive' for c in ACTUATORS)
+                if self.switched:
+                    self.stop_confirmed = self.stop_poll
+                elif self.last_switch is None and self.switch.service_is_ready():
+                    active = [c for c in ACTUATORS if states.get(c) == 'active']
+                    if active:
+                        self.last_try = now
+                        self.last_switch = self.switch_request([], active, False)
+                        return
+            elif now - self.stop_poll > 1.:
+                self.listing.remove_pending_request(self.verify_stop)
+                self.verify_stop = None
+        if now - self.stop_confirmed > 1.2:
+            self.switched = False
+        if self.verify_stop is None and now - self.stop_poll >= .5 and self.listing.service_is_ready():
+            self.verify_stop = self.listing.call_async(ListControllers.Request())
+            self.stop_poll = now
 
     def tick(self):
         with self.lock:
@@ -195,21 +242,7 @@ class Safety(Node):
                     x=z=0.
             if self.ready or not self.switched: self.emit(x,z)
             if not self.ready and not self.resetting:
-                if self.last_switch and self.last_switch.done():
-                    try:
-                        if self.last_switch.result().ok:
-                            self.verify_stop=self.listing.call_async(ListControllers.Request())
-                    except Exception: self.switched=False
-                    self.last_switch=None
-                if self.verify_stop and self.verify_stop.done():
-                    try:
-                        states={c.name:c.state for c in self.verify_stop.result().controller}
-                        self.switched=all(states.get(name)=='inactive' for name in ACTUATORS)
-                    except Exception: self.switched=False
-                    self.verify_stop=None
-                if not self.switched and not self.last_switch and not self.verify_stop and now-self.last_try>.5 and self.switch.service_is_ready():
-                    self.last_try=now
-                    self.last_switch=self.switch_request([],ACTUATORS,False)
+                self.observe_stop(now)
             status='READY' if self.ready else ('RECOVERING' if self.resetting else 'EMERGENCY_STOP')
             detail=self.reason
             if status=='EMERGENCY_STOP': detail+=', controllers '+('inactive' if self.switched else 'awaiting acknowledgement')

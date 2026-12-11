@@ -28,10 +28,10 @@ def scene_object(name,frame,parts,origin):
     obj=CollisionObject(id=name)
     obj.header.frame_id=frame
     obj.operation=obj.ADD
-    obj.pose.orientation.w=1.
+    obj.pose=pose(origin)
     for kind,size,xyz in parts:
         obj.primitives.append(primitive(kind,size))
-        obj.primitive_poses.append(pose([x+y for x,y in zip(xyz,origin)]))
+        obj.primitive_poses.append(pose(xyz))
     return obj
 
 class Planner:
@@ -47,63 +47,97 @@ class Planner:
         self.fixtures=config('dume_motion_planning','workshop.json')
         self.registry={p['id']:p for p in config('dume_simulation','objects.json')}
 
-    def update_scene(self):
+        self.pending_attachment = None
+        self.touch_links = ['palm_link'] + [
+            digit + '_' + segment
+            for digit in ('thumb', 'index', 'middle', 'ring', 'little')
+            for segment in ('proximal', 'middle', 'distal')
+        ]
+
+    def registered_object(self, name, xyz):
+        parts = [(p['type'], p['size'], p['xyz']) for p in self.registry[name]['geometry']]
+        return scene_object(name, self.scene_frame, parts, xyz)
+
+    def update_scene(self, attached_target=None):
         n=self.n
         req=ApplyPlanningScene.Request()
         scene=req.scene
         scene.is_diff=scene.robot_state.is_diff=True
         for obj in self.fixtures:
             scene.world.collision_objects.append(scene_object(obj['id'],self.scene_frame,
-                [(obj['type'],obj['size'],obj['xyz'])],[0,0,0]))
-        scene.world.collision_objects.append(scene_object('floor',self.scene_frame,[('box',[8.,6.,.10],[0,0,-.056])],[0,0,0]))
+                [(obj['type'],obj['size'],[0,0,0])],obj['xyz']))
+        scene.world.collision_objects.append(scene_object('floor',self.scene_frame,[('box',[8.,6.,.10],[0,0,0])],[0,0,-.056]))
         for name,prop in self.registry.items():
-            if name==n.held: continue
+            if name == attached_target: continue
             xyz=n.known_locations.get(name,prop['initial_xyz'])
-            frame=self.scene_frame
             if name=='calibration_block' and n.fresh_point(name,.45):
-                point=n.point_in(name,frame)
+                point=n.point_in(name,self.scene_frame)
                 xyz=[point.x,point.y,point.z]
-            scene.world.collision_objects.append(scene_object(name,frame,[(p['type'],p['size'],p['xyz']) for p in prop['geometry']],xyz))
+            scene.world.collision_objects.append(self.registered_object(name, xyz))
         if not n.service(self.apply,req).success: raise ValueError('Workshop planning scene rejected')
 
-    def touch(self,target,enable):
-        links=['palm_link']+[d+'_'+s for d in ('thumb','index','middle','ring','little') for s in ('proximal','middle','distal')]
-        req=GetPlanningScene.Request()
-        req.components.components=PlanningSceneComponents.ALLOWED_COLLISION_MATRIX
-        matrix=self.n.service(self.get,req).scene.allowed_collision_matrix
-        for name in [target,*links]:
+    def contact_matrix(self, target):
+        """Copy the current matrix into one MoveGroup goal's private scene diff."""
+        req = GetPlanningScene.Request()
+        req.components.components = PlanningSceneComponents.ALLOWED_COLLISION_MATRIX
+        matrix = self.n.service(self.get, req).scene.allowed_collision_matrix
+        for name in (target, *self.touch_links):
             if name not in matrix.entry_names:
                 matrix.entry_names.append(name)
-                for row in matrix.entry_values: row.enabled.append(False)
-                matrix.entry_values.append(AllowedCollisionEntry(enabled=[False]*len(matrix.entry_names)))
-        i=matrix.entry_names.index(target)
-        for name in links:
-            j=matrix.entry_names.index(name)
-            matrix.entry_values[i].enabled[j]=matrix.entry_values[j].enabled[i]=enable
-        change=ApplyPlanningScene.Request()
-        change.scene.is_diff=change.scene.robot_state.is_diff=True
-        change.scene.allowed_collision_matrix=matrix
-        if not self.n.service(self.apply,change).success: raise ValueError('Contact allowance rejected')
-        return links
+                for row in matrix.entry_values:
+                    row.enabled.append(False)
+                matrix.entry_values.append(AllowedCollisionEntry(enabled=[False] * len(matrix.entry_names)))
+        i = matrix.entry_names.index(target)
+        for name in self.touch_links:
+            j = matrix.entry_names.index(name)
+            matrix.entry_values[i].enabled[j] = True
+            matrix.entry_values[j].enabled[i] = True
+        return matrix
 
-    def attach(self,target,attach):
-        req=ApplyPlanningScene.Request()
-        req.scene.is_diff=req.scene.robot_state.is_diff=True
-        attached=AttachedCollisionObject(link_name='tool0')
+    def is_attached(self, target):
+        # A cancelled wait can leave an ApplyPlanningScene request in flight.
+        # Read back the scene only after the manager has answered that request.
+        pending = self.pending_attachment
+        if pending is not None:
+            if not pending.done():
+                self.n.wait(pending, 3.)
+            self.pending_attachment = None
+        req = GetPlanningScene.Request()
+        req.components.components = PlanningSceneComponents.ROBOT_STATE_ATTACHED_OBJECTS
+        robot_state = self.n.service(self.get, req).scene.robot_state
+        for body in robot_state.attached_collision_objects:
+            if body.object.id == target:
+                if body.link_name != 'tool0':
+                    raise ValueError(f'{target} is attached to unexpected link {body.link_name}')
+                return True
+        return False
+
+    def set_attached(self, target, attach):
+        if self.is_attached(target) == attach:
+            return
+        req = ApplyPlanningScene.Request()
+        req.scene.is_diff = req.scene.robot_state.is_diff = True
+        body = AttachedCollisionObject(link_name='tool0')
         if attach:
-            p=self.n.point_in(target,'tool0')
-            attached.object=scene_object(target,'tool0',[('box',[.045]*3,[0,0,0])],[p.x,p.y,p.z])
-            attached.touch_links=['palm_link']+[j.removesuffix('_joint') for j in self.n.spec['joints']['hand'] if j.endswith('_joint')]
-            removed=CollisionObject(id=target,operation=CollisionObject.REMOVE)
-            removed.header.frame_id=self.scene_frame
-            req.scene.world.collision_objects.append(removed)
+            point = self.n.point_in(target, self.scene_frame)
+            body.object = self.registered_object(target, [point.x, point.y, point.z])
+            body.touch_links = self.touch_links
         else:
-            attached.object.id=target
-            attached.object.operation=CollisionObject.REMOVE
-        req.scene.robot_state.attached_collision_objects.append(attached)
-        if not self.n.service(self.apply,req).success: raise ValueError('Payload planning geometry update failed')
+            body.object.id = target
+            body.object.operation = CollisionObject.REMOVE
+        # MoveIt transfers the object between the world and the robot in this
+        # single operation, preserving its registered shape and orientation.
+        req.scene.robot_state.attached_collision_objects.append(body)
+        self.n.check()
+        if not self.apply.service_is_ready():
+            raise ValueError('Planning scene service unavailable')
+        self.pending_attachment = self.apply.call_async(req)
+        result = self.n.wait(self.pending_attachment, 3.)
+        self.pending_attachment = None
+        if not result.success or self.is_attached(target) != attach:
+            raise ValueError('Payload planning attachment could not be confirmed')
 
-    def plan(self,group,constraints):
+    def plan(self,group,constraints,touch_target=None):
         goal=MoveGroup.Goal()
         req=goal.request
         req.group_name=group
@@ -116,9 +150,11 @@ class Planner:
         req.goal_constraints=[constraints]
         goal.planning_options.planning_scene_diff.is_diff=True
         goal.planning_options.planning_scene_diff.robot_state.is_diff=True
+        if touch_target:
+            goal.planning_options.planning_scene_diff.allowed_collision_matrix = self.contact_matrix(touch_target)
         self.n.action(self.move,goal,45.,moveit=True)
 
-    def joints(self,group,values,contact_target=None):
+    def joints(self,group,values,*,touch_target=None,closing=False):
         names=self.n.spec['joints'][group]
         if len(names)!=len(values): raise ValueError('Wrong joint vector length')
         c=Constraints()
@@ -126,11 +162,11 @@ class Planner:
             lim=self.n.spec['limits'][j]
             if not math.isfinite(v) or not lim['lower']<=v<=lim['upper']: raise ValueError('Joint limit at '+j)
             c.joint_constraints.append(JointConstraint(joint_name=j,position=float(v),tolerance_above=.008,tolerance_below=.008,weight=1.))
-        self.plan(group,c)
+        self.plan(group,c,touch_target)
         actual=self.n.positions()
         tolerance=.065 if group=='hand' else .035
         if any(abs(actual[j]-v)>tolerance for j,v in zip(names,values)):
-            if not contact_target or not self.n.contacts(contact_target):
+            if not (closing and touch_target and self.n.contacts(touch_target)):
                 raise ValueError('Measured '+group+' posture did not reach its target')
 
     def grasp_orientation(self,target,x,y):
@@ -141,7 +177,7 @@ class Planner:
         return Quaternion(x=-math.sin(yaw)*math.sin(pitch),y=math.cos(yaw)*math.sin(pitch),
                           z=math.sin(yaw)*math.cos(pitch),w=math.cos(yaw)*math.cos(pitch))
 
-    def cartesian(self,xyz,frame,rotation):
+    def cartesian(self,xyz,frame,rotation,*,touch_target=None):
         c=Constraints()
         marker=PoseStamped()
         marker.header.frame_id=frame
@@ -159,7 +195,7 @@ class Planner:
         oc.absolute_x_axis_tolerance=oc.absolute_y_axis_tolerance=oc.absolute_z_axis_tolerance=.09
         c.position_constraints=[pc]
         c.orientation_constraints=[oc]
-        self.plan('arm',c)
+        self.plan('arm',c,touch_target)
 
     def replay(self,rows):
         n=self.n

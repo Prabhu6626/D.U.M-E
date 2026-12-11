@@ -144,10 +144,14 @@ class Supervisor(Node):
                 names.update(part for part in entity.name.replace('::','/').split('/') if part in self.planner.registry)
         self.pads[digit]=(nanos(msg.header.stamp),time.monotonic(),names)
 
-    def contacts(self,target):
-        now=self.get_clock().now().nanoseconds
-        return [d for d,(stamp,recv,names) in self.pads.copy().items() if target in names and
-                0<=now-stamp<220_000_000 and time.monotonic()-recv<.35]
+    def contact_stamps(self, target):
+        now = self.get_clock().now().nanoseconds
+        received = time.monotonic()
+        return {digit: stamp for digit, (stamp, wall, names) in self.pads.copy().items()
+                if target in names and 0 <= now - stamp < 220_000_000 and received - wall < .35}
+
+    def contacts(self, target):
+        return list(self.contact_stamps(target))
 
     def opposed(self,target):
         contact=self.contacts(target)
@@ -333,15 +337,24 @@ class Supervisor(Node):
                 if math.hypot(point.x-b.x,point.y-b.y)<self.follow_distance-.10: raise ValueError('Stand-off reached')
             self.navigate((t.x+stride*dx/d,t.y+stride*dy/d,math.atan2(dy,dx)),watch)
 
-    def stable_grip(self,target):
-        start=None
-        end=time.monotonic()+1.6
-        while time.monotonic()<end:
+    def stable_grip(self, target):
+        # Require both pads of the same pair to supply fresh evidence across the
+        # interval. Polling a single cached pair cannot establish retention.
+        starts = {}
+        previous = {}
+        deadline = time.monotonic() + 1.6
+        while time.monotonic() < deadline:
             self.check()
-            if self.opposed(target):
-                if start is None: start=time.monotonic()
-                if time.monotonic()-start>.30: return
-            else: start=None
+            stamps = self.contact_stamps(target)
+            thumb = stamps.pop('thumb', None)
+            pairs = {digit: (thumb, stamp) for digit, stamp in stamps.items() if thumb is not None}
+            for digit, pair in pairs.items():
+                last = previous.get(digit)
+                if last is None or any(not 0 <= t - old < 220_000_000 for t, old in zip(pair, last)):
+                    starts[digit] = max(pair)
+                if min(pair) - starts[digit] >= 300_000_000:
+                    return
+            previous = pairs
             time.sleep(.02)
         raise ValueError('Opposed contacts on the named object were not sustained')
 
@@ -356,44 +369,41 @@ class Supervisor(Node):
         self.planner.joints('hand',self.spec['poses']['hand']['open'])
         self.planner.cartesian((p.x,p.y,p.z+.11),frame,approach)
         p=self.point_in(target,frame)
-        self.planner.touch(target,True)
         self.needs_inspection=True
         self.progress('GRASPING','Approaching observed centre')
-        try:
-            self.planner.cartesian((p.x,p.y,p.z+.003),frame,approach)
-            for scale in (.30,.55,.78,1.):
-                if self.opposed(target): break
-                self.planner.joints('hand',[v*scale for v in self.spec['poses']['hand']['power']],contact_target=target)
+        self.planner.cartesian((p.x,p.y,p.z+.003),frame,approach,touch_target=target)
+        for scale in (.30,.55,.78,1.):
+            if self.opposed(target): break
+            self.planner.joints('hand',[v*scale for v in self.spec['poses']['hand']['power']],touch_target=target,closing=True)
+        self.stable_grip(target)
+        self.planner.set_attached(target, True)
+        self.held=target
+        self.monitor_payload=True
+        if lift:
+            self.progress('ARM_MOVING','Checking retention during 60 mm lift')
+            self.planner.cartesian((p.x,p.y,p.z+.063),frame,approach)
+            raised=self.point_in(target,frame)
+            if raised.z-p.z<.04: raise ValueError('Object lift unconfirmed')
             self.stable_grip(target)
-            self.planner.attach(target,True)
-            self.held=target
-            self.monitor_payload=True
-            if lift:
-                self.progress('ARM_MOVING','Checking retention during 60 mm lift')
-                self.planner.cartesian((p.x,p.y,p.z+.063),frame,approach)
-                raised=self.point_in(target,frame)
-                if raised.z-p.z<.04: raise ValueError('Object lift unconfirmed')
-                self.stable_grip(target)
-            self.needs_inspection=False
-        finally:
-            # Restore the planning exception even if motion failed. If stopped,
-            # the release/recovery command repeats cleanup before further motion.
-            if not self.held: self.planner.touch(target,False)
+        self.needs_inspection=False
 
     def release(self,destination=None):
         target=self.held or 'calibration_block'
         frame=self.planner.scene_frame
-        if destination and not self.held: raise ValueError('No verified payload')
+        attached = self.planner.is_attached(target)
+        if destination and (not self.held or not attached or self.needs_inspection
+                            or self.payload_lost or not self.opposed(target)):
+            raise ValueError('Placement requires a verified, retained payload; inspect and authorize release')
+        self.planner.update_scene(attached_target=target if attached else None)
         if destination:
             self.progress('ARM_MOVING','Lowering held block to the specified support')
             self.planner.cartesian((destination[0],destination[1],destination[2]+.005),frame,self.planner.grasp_orientation(target,*destination[:2]))
         self.progress('GRASPING','Opening fingers')
         self.monitor_payload=False
         self.needs_inspection=True
-        self.planner.joints('hand',self.spec['poses']['hand']['release'])
-        if self.held:
-            self.planner.attach(target,False)
-            self.held=''
+        self.planner.joints('hand',self.spec['poses']['hand']['release'],touch_target=target)
+        self.planner.set_attached(target, False)
+        self.held=''
         # Event-driven Gazebo contacts are silent after separation. Require
         # observed clearance and a stable visual track after a small withdrawal.
         p=self.point_in(target,frame)
@@ -402,25 +412,37 @@ class Supervisor(Node):
         self.planner.update_scene()
         self.progress('ARM_MOVING','Withdrawing for visual release verification')
         tool=self.tf.lookup_transform(frame,'tool0',Time()).transform
-        self.planner.cartesian((tool.translation.x,tool.translation.y,tool.translation.z+.085),frame,tool.rotation)
-        self.planner.touch(target,False)
-        deadline=time.monotonic()+2.
-        stable_since=None
-        while time.monotonic()<deadline:
+        self.planner.cartesian((tool.translation.x,tool.translation.y,tool.translation.z+.085),frame,tool.rotation,touch_target=target)
+        withdrawn_at = self.get_clock().now().nanoseconds
+        deadline = time.monotonic() + 2.
+        stable_since = None
+        previous_stamp = None
+        anchor = None
+        while time.monotonic() < deadline:
             self.check()
-            if self.fresh_point(target,.30) and not self.contacts(target):
-                p=self.point_in(target,frame)
-                at=[p.x,p.y,p.z]
-                hand=self.point_in(target,'tool0')
-                opened=all(abs(self.positions()[j])<.065 for j in self.spec['joints']['hand'])
-                if opened and math.hypot(hand.x,hand.y,hand.z)>.06 and math.dist(at,destination or resting)<.035:
-                    if stable_since is None: stable_since=time.monotonic()
-                    if time.monotonic()-stable_since>.35:
-                        self.known_locations[target]=at
-                        self.needs_inspection=self.payload_lost=False
+            observation = self.points.get(target)
+            if (observation is None or not self.fresh(observation.header.stamp, .30)
+                    or self.contacts(target)):
+                stable_since = None
+            else:
+                stamp = nanos(observation.header.stamp)
+                if stamp >= withdrawn_at and stamp != previous_stamp:
+                    p = self.tf.transform(observation, frame).point
+                    hand = self.tf.transform(observation, 'tool0').point
+                    at = [p.x, p.y, p.z]
+                    q = self.positions()
+                    opened = all(abs(q[j]) < .065 for j in self.spec['joints']['hand'])
+                    clear = math.hypot(hand.x, hand.y, hand.z) > .06
+                    if not (opened and clear and math.dist(at, destination or resting) < .035):
+                        stable_since = None
+                    elif (stable_since is None or not 0 < stamp - previous_stamp <= 300_000_000
+                          or math.dist(at, anchor) > .012):
+                        stable_since, anchor = stamp, at
+                    elif stamp - stable_since >= 350_000_000:
+                        self.known_locations[target] = at
+                        self.needs_inspection = self.payload_lost = False
                         return
-                else: stable_since=None
-            else: stable_since=None
+                    previous_stamp = stamp
             time.sleep(.03)
         raise ValueError('Release or placement could not be verified')
 
@@ -465,12 +487,12 @@ class Supervisor(Node):
             return
         self.still()
         if k in ('pick','grip'): return self.grasp(i.target,k=='pick')
-        self.planner.update_scene()
         if k=='place':
             if i.target and i.target!=self.held: raise ValueError('Requested object is not held')
             if i.destination and i.destination not in ('workbench','table'): raise ValueError('Unknown placement support')
             return self.release(i.values or (1.19,.19,.837))
-        if recovery and (self.held or self.needs_inspection): return self.release()
+        if recovery and (self.held or self.needs_inspection or self.payload_lost): return self.release()
+        self.planner.update_scene()
         if k=='replay':
             self.progress('REPLAYING','Validating recorded path against current scene')
             return self.planner.replay(self.dataset.read(i.target))

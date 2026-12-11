@@ -78,10 +78,10 @@ source install/setup.bash
 ros2 launch dume_bringup workshop.launch.py
 ```
 
-The launch starts the world, spawns the robot, activates joint-state feedback and configures motion controllers inactive. Inspect the robot at the origin, check that the scene is clear and then arm the simulation in a second sourced terminal.
+The launch starts the world, spawns the robot, activates joint-state feedback and configures motion controllers inactive. In a second sourced terminal, check the stopped graph and save its observations. Inspect the robot at the origin and wheel contact in Gazebo before arming the simulation.
 
 ```bash
-ros2 control list_controllers
+ros2 run dume_assistant startup_check --timeout 45 --report startup-check.json
 ros2 service call /dume/safety/reset std_srvs/srv/Trigger '{}'
 ros2 run dume_assistant keyboard
 ```

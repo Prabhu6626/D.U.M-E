@@ -17,6 +17,18 @@ The initial world is self-contained. No Fuel download or external model is requi
 
 The spawn process must finish before the joint-state broadcaster loads. Actuators are configured inactive, with per-controller parameters supplied to the Jazzy spawner. The application nodes then start. Use the stop and reset services directly during bringup and inspect manager state. [Jazzy controller parameter migration](https://control.ros.org/jazzy/doc/ros2_control/doc/migration.html)
 
+## Stopped startup graph
+
+After launch and before reset, run the following in a second sourced Ubuntu terminal.
+
+```bash
+ros2 run dume_assistant startup_check --timeout 45 --report startup-check.json
+```
+
+The command subscribes to the clock, joint feedback, TF, supervisor authority and safety status, and queries ListControllers. A passing snapshot requires an advancing simulation clock, fresh finite position and velocity for all 29 commanded axes, an active joint-state broadcaster, four inactive actuators with no command claims, a fresh idle supervisor and a confirmed software stop. It checks the laser, optical, tool and five fingertip transforms relative to base_footprint. Wheel odometry begins after the base controller activates.
+
+The exit code is zero when all six checks agree and nonzero on timeout or interruption. The optional report uses a new file and includes the observations available at the deadline. This check leaves controller state untouched. Inspect wheel contact, visual alignment and physical settling separately in Gazebo; record stop distance during a later motion trial.
+
 ## First inspection
 
 1. Check world units, tyre contact, hub orientation, folded elbow and sensor mast from multiple viewpoints. Compare RViz DAE with Gazebo GLB in the same posture.

@@ -6,9 +6,21 @@ The stock-Python review parses source syntax for the target Python version, foll
 
 The authored model contains eight packages, 39 links, 38 joints, 29 commanded axes and 32 distinct visual assemblies. A conservative oriented-box check found and motivated a thumb saddle correction. Final endpoint checks cover the eight named arm vectors with an open hand and all seven hand synergies at the folded arm pose. The in-limit analytic nest-endpoint calculation assumes the exact named station and a level floor. Endpoint checks establish neither a collision-free swept path nor a stable grasp.
 
-A separate static inspection parsed all 12 YAML/RViz configurations and verified the buffer ranges, attribute counts and node references in all 33 GLB files. The five installed Python entry points resolve to declared functions.
+A separate static inspection parsed all 12 YAML/RViz configurations and verified the buffer ranges, attribute counts and node references in all 33 GLB files. The static audit now also resolves the six installed Python entry points to their declared functions.
 
 Reproduce the source review with `python3 tools/static_review.py`. XML parsing is not Xacro expansion, URDF-to-SDF conversion or controller execution. All tests below require Ubuntu 24.04, ROS 2 Jazzy and Gazebo Harmonic.
+
+## Ubuntu commissioning checks
+
+The stopped-graph probe records evidence for the graph and controller portions of scenarios 1, 4 and 16. Run it before reset using the command in the simulation guide. A missing clock, stale feedback, broken TF branch or active actuator should produce a nonzero exit and identify the condition in the JSON. The startup probe has status **NOT RUN**. Physical settling, activation and stopping performance each require their own observation. [Simulation guide](SIMULATION_GUIDE.md)
+
+In a built, sourced Ubuntu workspace, the following command exercises message construction and recovery using in-memory service replies.
+
+```bash
+python3 -m unittest discover -s src/dume_assistant/test
+```
+
+These regression cases cover cancellation with a goal-local collision matrix, interrupted attachment and release, stale or alternating fingertip contacts, controller reactivation, delayed controller readback and invalid joint samples. Their execution status is **NOT RUN**.
 
 ## Ubuntu acceptance matrix
 

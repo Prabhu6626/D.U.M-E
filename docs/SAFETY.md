@@ -1,6 +1,6 @@
 # Simulation safety and recovery
 
-The simulation starts with a latched software stop. Inspect the robot, TF and controller feedback before calling reset. The independent safety node uses a steady clock for communication watchdogs. The controller manager must be reachable, the supervisor idle and feedback recent before recovery activates the four motion controllers. Startup and reset are explicit.
+The simulation starts with a latched software stop. Inspect the robot, TF and controller feedback before calling reset. The independent safety node uses a steady clock for communication watchdogs. The controller manager must be reachable, the supervisor idle and feedback recent before recovery activates the four motion controllers. While stopped, the node polls the manager for actual controller states. Controllers already inactive at startup can be acknowledged directly. Unexpected reactivation triggers a new deactivation request. Reset requires current acknowledgement, all 29 finite joint positions and velocities, and a new manager readback confirming the four actuators are inactive.
 
 | Condition | Software response |
 |---|---|

@@ -43,7 +43,7 @@ ros2 action send_goal /dume/task dume_interfaces/action/WorkshopTask "{command: 
 | /dume/teleop/velocity, /cmd_vel | geometry_msgs/msg/Twist | Manual pulse or Nav2 output before gating |
 | /base_controller/cmd_vel | geometry_msgs/msg/TwistStamped | Safety node output to drive controller |
 | /move_action, /execute_trajectory | moveit_msgs/action/MoveGroup, ExecuteTrajectory | Planner and checked replay |
-| /apply_planning_scene, /get_planning_scene, /check_state_validity | moveit_msgs/srv/ApplyPlanningScene, GetPlanningScene, GetStateValidity | Planning world, contact exceptions and replay validation |
+| /apply_planning_scene, /get_planning_scene, /check_state_validity | moveit_msgs/srv/ApplyPlanningScene, GetPlanningScene, GetStateValidity | Planning geometry and attachments, matrix readback for individual contact goals, and replay validation |
 | /{arm,hand,head}_controller/follow_joint_trajectory | control_msgs/action/FollowJointTrajectory | MoveIt execution to ros2_control |
 | /controller_manager/list_controllers, /controller_manager/switch_controller | controller_manager_msgs/srv/ListControllers, SwitchController | Independent health and stop/reset path |
 | /navigate_to_pose | nav2_msgs/action/NavigateToPose | Station and stand-off goals |

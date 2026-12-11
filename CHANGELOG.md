@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+### Ubuntu commissioning and grasp recovery
+
+- Added the read-only `startup_check` executable and JSON observations for the stopped graph. It checks simulation time, complete joint feedback, controller states and claims, supervisor and stop status, and eight robot TF endpoints.
+- Changed the safety node to acknowledge already-inactive controllers by readback, recheck the latched state, and require fresh complete feedback for recovery.
+- Scoped hand contact permissions to individual MoveIt goals. Attachment and release use the registered object geometry and confirm the planning state after scene writes. Recovery reconciles an interrupted write before modifying the payload again.
+- Required timestamped evidence from the same opposing pad pair for retention and distinct stable visual frames for placement. Added Ubuntu regression cases and updated the simulation, safety and manipulation guides.
+- Source checks were performed on macOS. The new probe, regression cases and all 17 simulation acceptance scenarios remain **NOT RUN** on Ubuntu.
+
 ### Phase 1 • Architecture
 Inspected an empty Git working tree. Defined eight package responsibilities, frame ownership, wheel contact geometry, indexed seven-axis arm, 16-axis hand and integration risks in docs/ARCHITECTURE.md. Dimensions and actuator choices are estimates. The next milestone is the articulated description. Runtime validation is NOT RUN.
 

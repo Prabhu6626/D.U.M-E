@@ -84,6 +84,21 @@ def main():
         if cmake.exists():
             for dirs in re.findall(r'install\(DIRECTORY (.*?) DESTINATION',cmake.read_text()):
                 for d in dirs.split(): check((cmake.parent/d).is_dir(),d)
+    assistant = SRC/'dume_assistant'
+    setup = ast.parse((assistant/'setup.py').read_text())
+    call = next(node for node in ast.walk(setup) if isinstance(node, ast.Call)
+                and isinstance(node.func, ast.Name) and node.func.id == 'setup')
+    entries = ast.literal_eval(next(kw.value for kw in call.keywords if kw.arg == 'entry_points'))
+    executables = set()
+    for entry in entries['console_scripts']:
+        executable, target = (part.strip() for part in entry.split('='))
+        module, function = target.split(':')
+        tree = ast.parse((assistant / (module.replace('.', '/') + '.py')).read_text())
+        check(any(isinstance(node, ast.FunctionDef) and node.name == function for node in tree.body), entry)
+        check(executable not in executables, 'Duplicate entry point ' + executable)
+        executables.add(executable)
+    check('startup_check' in executables, 'Missing stopped-graph check')
+    print(f'{len(executables)} installed operator and system entry points resolve in source.')
     xml=description()
     links={e.get('name'):e for e in xml if e.tag=='link'}
     joints={e.get('name'):e for e in xml if e.tag=='joint'}
