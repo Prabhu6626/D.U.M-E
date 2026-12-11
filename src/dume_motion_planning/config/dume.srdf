@@ -1,0 +1,269 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="dume">
+  <virtual_joint name="mobile_root" type="planar" parent_frame="odom" child_link="base_footprint" />
+  <group name="arm">
+    <chain base_link="arm_base_link" tip_link="tool0" />
+  </group>
+  <group name="head">
+    <joint name="head_pan" />
+    <joint name="head_tilt" />
+  </group>
+  <group name="hand">
+    <joint name="thumb_opposition" />
+    <joint name="thumb_proximal_joint" />
+    <joint name="thumb_middle_joint" />
+    <joint name="thumb_distal_joint" />
+    <joint name="index_proximal_joint" />
+    <joint name="index_middle_joint" />
+    <joint name="index_distal_joint" />
+    <joint name="middle_proximal_joint" />
+    <joint name="middle_middle_joint" />
+    <joint name="middle_distal_joint" />
+    <joint name="ring_proximal_joint" />
+    <joint name="ring_middle_joint" />
+    <joint name="ring_distal_joint" />
+    <joint name="little_proximal_joint" />
+    <joint name="little_middle_joint" />
+    <joint name="little_distal_joint" />
+  </group>
+  <group name="arm_hand">
+    <group name="arm" />
+    <group name="hand" />
+  </group>
+  <group_state name="home" group="arm">
+    <joint name="shoulder_yaw" value="0" />
+    <joint name="shoulder_pitch" value="0" />
+    <joint name="shoulder_roll" value="0" />
+    <joint name="elbow_flex" value="0" />
+    <joint name="wrist_pitch" value="0" />
+    <joint name="wrist_yaw" value="0" />
+    <joint name="wrist_roll" value="0" />
+  </group_state>
+  <group_state name="safe" group="arm">
+    <joint name="shoulder_yaw" value="0" />
+    <joint name="shoulder_pitch" value="0" />
+    <joint name="shoulder_roll" value="0" />
+    <joint name="elbow_flex" value="0" />
+    <joint name="wrist_pitch" value="0" />
+    <joint name="wrist_yaw" value="0" />
+    <joint name="wrist_roll" value="0" />
+  </group_state>
+  <group_state name="rest" group="arm">
+    <joint name="shoulder_yaw" value="0" />
+    <joint name="shoulder_pitch" value="-0.08" />
+    <joint name="shoulder_roll" value="0" />
+    <joint name="elbow_flex" value="-0.12" />
+    <joint name="wrist_pitch" value="0.05" />
+    <joint name="wrist_yaw" value="0" />
+    <joint name="wrist_roll" value="0" />
+  </group_state>
+  <group_state name="ready" group="arm">
+    <joint name="shoulder_yaw" value="0" />
+    <joint name="shoulder_pitch" value="0.17" />
+    <joint name="shoulder_roll" value="0" />
+    <joint name="elbow_flex" value="-0.7" />
+    <joint name="wrist_pitch" value="-0.16" />
+    <joint name="wrist_yaw" value="0" />
+    <joint name="wrist_roll" value="0" />
+  </group_state>
+  <group_state name="reach" group="arm">
+    <joint name="shoulder_yaw" value="0" />
+    <joint name="shoulder_pitch" value="0.65" />
+    <joint name="shoulder_roll" value="0" />
+    <joint name="elbow_flex" value="-1.65" />
+    <joint name="wrist_pitch" value="-0.24" />
+    <joint name="wrist_yaw" value="0" />
+    <joint name="wrist_roll" value="0" />
+  </group_state>
+  <group_state name="pick" group="arm">
+    <joint name="shoulder_yaw" value="0" />
+    <joint name="shoulder_pitch" value="0.88" />
+    <joint name="shoulder_roll" value="0" />
+    <joint name="elbow_flex" value="-1.02" />
+    <joint name="wrist_pitch" value="0.46" />
+    <joint name="wrist_yaw" value="0" />
+    <joint name="wrist_roll" value="0" />
+  </group_state>
+  <group_state name="place" group="arm">
+    <joint name="shoulder_yaw" value="0.28" />
+    <joint name="shoulder_pitch" value="0.72" />
+    <joint name="shoulder_roll" value="0" />
+    <joint name="elbow_flex" value="-1.09" />
+    <joint name="wrist_pitch" value="0.3" />
+    <joint name="wrist_yaw" value="0" />
+    <joint name="wrist_roll" value="0.1" />
+  </group_state>
+  <group_state name="inspection" group="arm">
+    <joint name="shoulder_yaw" value="0.25" />
+    <joint name="shoulder_pitch" value="-0.12" />
+    <joint name="shoulder_roll" value="-0.08" />
+    <joint name="elbow_flex" value="-1.1" />
+    <joint name="wrist_pitch" value="-0.33" />
+    <joint name="wrist_yaw" value="0.2" />
+    <joint name="wrist_roll" value="0.12" />
+  </group_state>
+  <group_state name="open" group="hand">
+    <joint name="thumb_opposition" value="0.0" />
+    <joint name="thumb_proximal_joint" value="0.0" />
+    <joint name="thumb_middle_joint" value="0.0" />
+    <joint name="thumb_distal_joint" value="0.0" />
+    <joint name="index_proximal_joint" value="0" />
+    <joint name="index_middle_joint" value="0" />
+    <joint name="index_distal_joint" value="0" />
+    <joint name="middle_proximal_joint" value="0" />
+    <joint name="middle_middle_joint" value="0" />
+    <joint name="middle_distal_joint" value="0" />
+    <joint name="ring_proximal_joint" value="0" />
+    <joint name="ring_middle_joint" value="0" />
+    <joint name="ring_distal_joint" value="0" />
+    <joint name="little_proximal_joint" value="0" />
+    <joint name="little_middle_joint" value="0" />
+    <joint name="little_distal_joint" value="0" />
+  </group_state>
+  <group_state name="release" group="hand">
+    <joint name="thumb_opposition" value="0.0" />
+    <joint name="thumb_proximal_joint" value="0.0" />
+    <joint name="thumb_middle_joint" value="0.0" />
+    <joint name="thumb_distal_joint" value="0.0" />
+    <joint name="index_proximal_joint" value="0" />
+    <joint name="index_middle_joint" value="0" />
+    <joint name="index_distal_joint" value="0" />
+    <joint name="middle_proximal_joint" value="0" />
+    <joint name="middle_middle_joint" value="0" />
+    <joint name="middle_distal_joint" value="0" />
+    <joint name="ring_proximal_joint" value="0" />
+    <joint name="ring_middle_joint" value="0" />
+    <joint name="ring_distal_joint" value="0" />
+    <joint name="little_proximal_joint" value="0" />
+    <joint name="little_middle_joint" value="0" />
+    <joint name="little_distal_joint" value="0" />
+  </group_state>
+  <group_state name="fist" group="hand">
+    <joint name="thumb_opposition" value="0.55" />
+    <joint name="thumb_proximal_joint" value="0.6076" />
+    <joint name="thumb_middle_joint" value="0.713" />
+    <joint name="thumb_distal_joint" value="0.6696000000000001" />
+    <joint name="index_proximal_joint" value="0.98" />
+    <joint name="index_middle_joint" value="1.15" />
+    <joint name="index_distal_joint" value="1.08" />
+    <joint name="middle_proximal_joint" value="0.98" />
+    <joint name="middle_middle_joint" value="1.15" />
+    <joint name="middle_distal_joint" value="1.08" />
+    <joint name="ring_proximal_joint" value="0.98" />
+    <joint name="ring_middle_joint" value="1.15" />
+    <joint name="ring_distal_joint" value="1.08" />
+    <joint name="little_proximal_joint" value="0.98" />
+    <joint name="little_middle_joint" value="1.15" />
+    <joint name="little_distal_joint" value="1.08" />
+  </group_state>
+  <group_state name="power" group="hand">
+    <joint name="thumb_opposition" value="0.55" />
+    <joint name="thumb_proximal_joint" value="0.5332" />
+    <joint name="thumb_middle_joint" value="0.6076" />
+    <joint name="thumb_distal_joint" value="0.5084" />
+    <joint name="index_proximal_joint" value="0.86" />
+    <joint name="index_middle_joint" value="0.98" />
+    <joint name="index_distal_joint" value="0.82" />
+    <joint name="middle_proximal_joint" value="0.86" />
+    <joint name="middle_middle_joint" value="0.98" />
+    <joint name="middle_distal_joint" value="0.82" />
+    <joint name="ring_proximal_joint" value="0.86" />
+    <joint name="ring_middle_joint" value="0.98" />
+    <joint name="ring_distal_joint" value="0.82" />
+    <joint name="little_proximal_joint" value="0.86" />
+    <joint name="little_middle_joint" value="0.98" />
+    <joint name="little_distal_joint" value="0.82" />
+  </group_state>
+  <group_state name="pinch" group="hand">
+    <joint name="thumb_opposition" value="0.55" />
+    <joint name="thumb_proximal_joint" value="0.41540000000000005" />
+    <joint name="thumb_middle_joint" value="0.33480000000000004" />
+    <joint name="thumb_distal_joint" value="0.2976" />
+    <joint name="index_proximal_joint" value="0.67" />
+    <joint name="index_middle_joint" value="0.54" />
+    <joint name="index_distal_joint" value="0.48" />
+    <joint name="middle_proximal_joint" value="0.0" />
+    <joint name="middle_middle_joint" value="0.0" />
+    <joint name="middle_distal_joint" value="0.0" />
+    <joint name="ring_proximal_joint" value="0.0" />
+    <joint name="ring_middle_joint" value="0.0" />
+    <joint name="ring_distal_joint" value="0.0" />
+    <joint name="little_proximal_joint" value="0.0" />
+    <joint name="little_middle_joint" value="0.0" />
+    <joint name="little_distal_joint" value="0.0" />
+  </group_state>
+  <group_state name="precision" group="hand">
+    <joint name="thumb_opposition" value="0.55" />
+    <joint name="thumb_proximal_joint" value="0.2666" />
+    <joint name="thumb_middle_joint" value="0.2976" />
+    <joint name="thumb_distal_joint" value="0.22319999999999998" />
+    <joint name="index_proximal_joint" value="0.43" />
+    <joint name="index_middle_joint" value="0.48" />
+    <joint name="index_distal_joint" value="0.36" />
+    <joint name="middle_proximal_joint" value="0.0" />
+    <joint name="middle_middle_joint" value="0.0" />
+    <joint name="middle_distal_joint" value="0.0" />
+    <joint name="ring_proximal_joint" value="0.0" />
+    <joint name="ring_middle_joint" value="0.0" />
+    <joint name="ring_distal_joint" value="0.0" />
+    <joint name="little_proximal_joint" value="0.0" />
+    <joint name="little_middle_joint" value="0.0" />
+    <joint name="little_distal_joint" value="0.0" />
+  </group_state>
+  <group_state name="three_finger" group="hand">
+    <joint name="thumb_opposition" value="0.55" />
+    <joint name="thumb_proximal_joint" value="0.434" />
+    <joint name="thumb_middle_joint" value="0.48360000000000003" />
+    <joint name="thumb_distal_joint" value="0.3596" />
+    <joint name="index_proximal_joint" value="0.7" />
+    <joint name="index_middle_joint" value="0.78" />
+    <joint name="index_distal_joint" value="0.58" />
+    <joint name="middle_proximal_joint" value="0.7" />
+    <joint name="middle_middle_joint" value="0.78" />
+    <joint name="middle_distal_joint" value="0.58" />
+    <joint name="ring_proximal_joint" value="0.0" />
+    <joint name="ring_middle_joint" value="0.0" />
+    <joint name="ring_distal_joint" value="0.0" />
+    <joint name="little_proximal_joint" value="0.0" />
+    <joint name="little_middle_joint" value="0.0" />
+    <joint name="little_distal_joint" value="0.0" />
+  </group_state>
+  <disable_collisions link1="base_footprint" link2="base_link" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="front_left_wheel" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="front_right_wheel" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="rear_left_wheel" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="rear_right_wheel" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="body_link" reason="Adjacent" />
+  <disable_collisions link1="body_link" link2="arm_base_link" reason="Adjacent" />
+  <disable_collisions link1="body_link" link2="mast_link" reason="Adjacent" />
+  <disable_collisions link1="mast_link" link2="neck_link" reason="Adjacent" />
+  <disable_collisions link1="neck_link" link2="head_link" reason="Adjacent" />
+  <disable_collisions link1="head_link" link2="camera_link" reason="Adjacent" />
+  <disable_collisions link1="camera_link" link2="camera_optical_frame" reason="Adjacent" />
+  <disable_collisions link1="base_link" link2="laser_link" reason="Adjacent" />
+  <disable_collisions link1="arm_base_link" link2="shoulder_link" reason="Adjacent" />
+  <disable_collisions link1="shoulder_link" link2="shoulder_cradle" reason="Adjacent" />
+  <disable_collisions link1="shoulder_cradle" link2="upper_arm_link" reason="Adjacent" />
+  <disable_collisions link1="upper_arm_link" link2="elbow_link" reason="Adjacent" />
+  <disable_collisions link1="elbow_link" link2="wrist_link" reason="Adjacent" />
+  <disable_collisions link1="wrist_link" link2="wrist_carrier" reason="Adjacent" />
+  <disable_collisions link1="wrist_carrier" link2="tool_flange" reason="Adjacent" />
+  <disable_collisions link1="tool_flange" link2="palm_link" reason="Adjacent" />
+  <disable_collisions link1="palm_link" link2="tool0" reason="Adjacent" />
+  <disable_collisions link1="palm_link" link2="thumb_saddle" reason="Adjacent" />
+  <disable_collisions link1="thumb_saddle" link2="thumb_proximal" reason="Adjacent" />
+  <disable_collisions link1="thumb_proximal" link2="thumb_middle" reason="Adjacent" />
+  <disable_collisions link1="thumb_middle" link2="thumb_distal" reason="Adjacent" />
+  <disable_collisions link1="palm_link" link2="index_proximal" reason="Adjacent" />
+  <disable_collisions link1="index_proximal" link2="index_middle" reason="Adjacent" />
+  <disable_collisions link1="index_middle" link2="index_distal" reason="Adjacent" />
+  <disable_collisions link1="palm_link" link2="middle_proximal" reason="Adjacent" />
+  <disable_collisions link1="middle_proximal" link2="middle_middle" reason="Adjacent" />
+  <disable_collisions link1="middle_middle" link2="middle_distal" reason="Adjacent" />
+  <disable_collisions link1="palm_link" link2="ring_proximal" reason="Adjacent" />
+  <disable_collisions link1="ring_proximal" link2="ring_middle" reason="Adjacent" />
+  <disable_collisions link1="ring_middle" link2="ring_distal" reason="Adjacent" />
+  <disable_collisions link1="palm_link" link2="little_proximal" reason="Adjacent" />
+  <disable_collisions link1="little_proximal" link2="little_middle" reason="Adjacent" />
+  <disable_collisions link1="little_middle" link2="little_distal" reason="Adjacent" />
+</robot>

@@ -1,0 +1,12 @@
+# See docs/COMMAND_REFERENCE.md for the offline grammar.
+string command
+---
+bool success
+string intent
+string target
+string destination
+string final_state
+string detail
+---
+string state
+string stage

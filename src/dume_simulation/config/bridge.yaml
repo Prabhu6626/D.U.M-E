@@ -1,0 +1,72 @@
+[
+  {
+    "gz_topic_name": "/clock",
+    "ros_topic_name": "/clock",
+    "gz_type_name": "gz.msgs.Clock",
+    "ros_type_name": "rosgraph_msgs/msg/Clock",
+    "direction": "GZ_TO_ROS"
+  },
+  {
+    "gz_topic_name": "/dume/rgbd/image",
+    "ros_topic_name": "/dume/camera/image_raw",
+    "gz_type_name": "gz.msgs.Image",
+    "ros_type_name": "sensor_msgs/msg/Image",
+    "direction": "GZ_TO_ROS"
+  },
+  {
+    "gz_topic_name": "/dume/rgbd/depth_image",
+    "ros_topic_name": "/dume/camera/depth",
+    "gz_type_name": "gz.msgs.Image",
+    "ros_type_name": "sensor_msgs/msg/Image",
+    "direction": "GZ_TO_ROS"
+  },
+  {
+    "gz_topic_name": "/dume/camera_info",
+    "ros_topic_name": "/dume/camera/camera_info",
+    "gz_type_name": "gz.msgs.CameraInfo",
+    "ros_type_name": "sensor_msgs/msg/CameraInfo",
+    "direction": "GZ_TO_ROS"
+  },
+  {
+    "gz_topic_name": "/dume/lidar",
+    "ros_topic_name": "/scan",
+    "gz_type_name": "gz.msgs.LaserScan",
+    "ros_type_name": "sensor_msgs/msg/LaserScan",
+    "direction": "GZ_TO_ROS"
+  },
+  {
+    "gz_topic_name": "/dume/contact/thumb",
+    "ros_topic_name": "/dume/contact/thumb",
+    "gz_type_name": "gz.msgs.Contacts",
+    "ros_type_name": "ros_gz_interfaces/msg/Contacts",
+    "direction": "GZ_TO_ROS"
+  },
+  {
+    "gz_topic_name": "/dume/contact/index",
+    "ros_topic_name": "/dume/contact/index",
+    "gz_type_name": "gz.msgs.Contacts",
+    "ros_type_name": "ros_gz_interfaces/msg/Contacts",
+    "direction": "GZ_TO_ROS"
+  },
+  {
+    "gz_topic_name": "/dume/contact/middle",
+    "ros_topic_name": "/dume/contact/middle",
+    "gz_type_name": "gz.msgs.Contacts",
+    "ros_type_name": "ros_gz_interfaces/msg/Contacts",
+    "direction": "GZ_TO_ROS"
+  },
+  {
+    "gz_topic_name": "/dume/contact/ring",
+    "ros_topic_name": "/dume/contact/ring",
+    "gz_type_name": "gz.msgs.Contacts",
+    "ros_type_name": "ros_gz_interfaces/msg/Contacts",
+    "direction": "GZ_TO_ROS"
+  },
+  {
+    "gz_topic_name": "/dume/contact/little",
+    "ros_topic_name": "/dume/contact/little",
+    "gz_type_name": "gz.msgs.Contacts",
+    "ros_type_name": "ros_gz_interfaces/msg/Contacts",
+    "direction": "GZ_TO_ROS"
+  }
+]

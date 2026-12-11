@@ -1,0 +1,292 @@
+{
+  "controller_manager": {
+    "ros__parameters": {
+      "update_rate": 100,
+      "joint_state_broadcaster": {
+        "type": "joint_state_broadcaster/JointStateBroadcaster"
+      },
+      "base_controller": {
+        "type": "diff_drive_controller/DiffDriveController"
+      },
+      "arm_controller": {
+        "type": "joint_trajectory_controller/JointTrajectoryController"
+      },
+      "head_controller": {
+        "type": "joint_trajectory_controller/JointTrajectoryController"
+      },
+      "hand_controller": {
+        "type": "joint_trajectory_controller/JointTrajectoryController"
+      }
+    }
+  },
+  "base_controller": {
+    "ros__parameters": {
+      "left_wheel_names": [
+        "front_left_wheel_joint",
+        "rear_left_wheel_joint"
+      ],
+      "right_wheel_names": [
+        "front_right_wheel_joint",
+        "rear_right_wheel_joint"
+      ],
+      "wheel_separation": 0.46,
+      "wheel_radius": 0.095,
+      "base_frame_id": "base_footprint",
+      "odom_frame_id": "odom",
+      "tf_frame_prefix_enable": false,
+      "publish_rate": 50.0,
+      "cmd_vel_timeout": 0.25,
+      "open_loop": false,
+      "enable_odom_tf": true,
+      "pose_covariance_diagonal": [
+        0.015,
+        0.025,
+        1000.0,
+        1000.0,
+        1000.0,
+        0.04
+      ],
+      "twist_covariance_diagonal": [
+        0.03,
+        0.05,
+        1000.0,
+        1000.0,
+        1000.0,
+        0.08
+      ],
+      "linear.x.max_velocity": 0.24,
+      "linear.x.min_velocity": -0.24,
+      "linear.x.max_acceleration": 0.32,
+      "linear.x.max_deceleration": -0.32,
+      "angular.z.max_velocity": 0.65,
+      "angular.z.min_velocity": -0.65,
+      "angular.z.max_acceleration": 0.8,
+      "angular.z.max_deceleration": -0.8
+    }
+  },
+  "arm_controller": {
+    "ros__parameters": {
+      "joints": [
+        "shoulder_yaw",
+        "shoulder_pitch",
+        "shoulder_roll",
+        "elbow_flex",
+        "wrist_pitch",
+        "wrist_yaw",
+        "wrist_roll"
+      ],
+      "command_interfaces": [
+        "position"
+      ],
+      "state_interfaces": [
+        "position",
+        "velocity"
+      ],
+      "allow_partial_joints_goal": false,
+      "constraints": {
+        "goal_time": 1.0,
+        "stopped_velocity_tolerance": 0.035,
+        "shoulder_yaw": {
+          "trajectory": 0.15,
+          "goal": 0.025
+        },
+        "shoulder_pitch": {
+          "trajectory": 0.15,
+          "goal": 0.025
+        },
+        "shoulder_roll": {
+          "trajectory": 0.15,
+          "goal": 0.025
+        },
+        "elbow_flex": {
+          "trajectory": 0.15,
+          "goal": 0.025
+        },
+        "wrist_pitch": {
+          "trajectory": 0.15,
+          "goal": 0.025
+        },
+        "wrist_yaw": {
+          "trajectory": 0.15,
+          "goal": 0.025
+        },
+        "wrist_roll": {
+          "trajectory": 0.15,
+          "goal": 0.025
+        }
+      }
+    }
+  },
+  "head_controller": {
+    "ros__parameters": {
+      "joints": [
+        "head_pan",
+        "head_tilt"
+      ],
+      "command_interfaces": [
+        "position"
+      ],
+      "state_interfaces": [
+        "position",
+        "velocity"
+      ],
+      "allow_partial_joints_goal": false,
+      "constraints": {
+        "goal_time": 1.0,
+        "stopped_velocity_tolerance": 0.035,
+        "head_pan": {
+          "trajectory": 0.15,
+          "goal": 0.025
+        },
+        "head_tilt": {
+          "trajectory": 0.15,
+          "goal": 0.025
+        }
+      }
+    }
+  },
+  "hand_controller": {
+    "ros__parameters": {
+      "joints": [
+        "thumb_opposition",
+        "thumb_proximal_joint",
+        "thumb_middle_joint",
+        "thumb_distal_joint",
+        "index_proximal_joint",
+        "index_middle_joint",
+        "index_distal_joint",
+        "middle_proximal_joint",
+        "middle_middle_joint",
+        "middle_distal_joint",
+        "ring_proximal_joint",
+        "ring_middle_joint",
+        "ring_distal_joint",
+        "little_proximal_joint",
+        "little_middle_joint",
+        "little_distal_joint"
+      ],
+      "command_interfaces": [
+        "effort"
+      ],
+      "state_interfaces": [
+        "position",
+        "velocity"
+      ],
+      "allow_partial_joints_goal": false,
+      "gains": {
+        "thumb_opposition": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.8,
+          "u_clamp_min": -0.8
+        },
+        "thumb_proximal_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.42,
+          "u_clamp_min": -0.42
+        },
+        "thumb_middle_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.23,
+          "u_clamp_min": -0.23
+        },
+        "thumb_distal_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.23,
+          "u_clamp_min": -0.23
+        },
+        "index_proximal_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.42,
+          "u_clamp_min": -0.42
+        },
+        "index_middle_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.23,
+          "u_clamp_min": -0.23
+        },
+        "index_distal_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.23,
+          "u_clamp_min": -0.23
+        },
+        "middle_proximal_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.42,
+          "u_clamp_min": -0.42
+        },
+        "middle_middle_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.23,
+          "u_clamp_min": -0.23
+        },
+        "middle_distal_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.23,
+          "u_clamp_min": -0.23
+        },
+        "ring_proximal_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.42,
+          "u_clamp_min": -0.42
+        },
+        "ring_middle_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.23,
+          "u_clamp_min": -0.23
+        },
+        "ring_distal_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.23,
+          "u_clamp_min": -0.23
+        },
+        "little_proximal_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.42,
+          "u_clamp_min": -0.42
+        },
+        "little_middle_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.23,
+          "u_clamp_min": -0.23
+        },
+        "little_distal_joint": {
+          "p": 1.2,
+          "d": 0.045,
+          "i": 0.0,
+          "u_clamp_max": 0.23,
+          "u_clamp_min": -0.23
+        }
+      }
+    }
+  }
+}

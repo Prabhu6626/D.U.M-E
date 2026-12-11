@@ -1,0 +1,3846 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.9">
+  <world name="workshop">
+    <plugin filename="gz-sim-physics-system" name="gz::sim::systems::Physics">
+      <contacts>
+        <include_entity_names>true</include_entity_names>
+      </contacts>
+    </plugin>
+    <plugin filename="gz-sim-user-commands-system" name="gz::sim::systems::UserCommands" />
+    <plugin filename="gz-sim-scene-broadcaster-system" name="gz::sim::systems::SceneBroadcaster" />
+    <plugin filename="gz-sim-sensors-system" name="gz::sim::systems::Sensors">
+      <render_engine>ogre2</render_engine>
+    </plugin>
+    <plugin filename="gz-sim-contact-system" name="gz::sim::systems::Contact" />
+    <physics name="contact_step" type="ignored">
+      <max_step_size>0.001</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+    </physics>
+    <scene>
+      <ambient>0.43 0.45 0.48 1</ambient>
+      <background>0.56 0.60 0.63 1</background>
+    </scene>
+    <light name="overhead_0" type="directional">
+      <pose>-2 -1 4 0 0 0</pose>
+      <direction>0.32 0.18 -1</direction>
+      <diffuse>0.78 0.80 0.84 1</diffuse>
+      <cast_shadows>true</cast_shadows>
+    </light>
+    <light name="overhead_1" type="directional">
+      <pose>2 1 4 0 0 0</pose>
+      <direction>-0.5 0.18 -1</direction>
+      <diffuse>0.42 0.40 0.38 1</diffuse>
+      <cast_shadows>true</cast_shadows>
+    </light>
+    <model name="floor">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8 6 0.1</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 -0.05 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8 6 0.1</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.38 0.42 0.43 1</diffuse>
+            <ambient>0.2204 0.2436 0.2494 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.12</metalness>
+                <roughness>0.58</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="seam_x_-3">
+          <pose>-3 0 -0.0001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 5.9 0.0005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.29 0.33 0.34 1</diffuse>
+            <ambient>0.2175 0.2475 0.255 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="seam_x_-2">
+          <pose>-2 0 -0.0001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 5.9 0.0005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.29 0.33 0.34 1</diffuse>
+            <ambient>0.2175 0.2475 0.255 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="seam_x_-1">
+          <pose>-1 0 -0.0001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 5.9 0.0005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.29 0.33 0.34 1</diffuse>
+            <ambient>0.2175 0.2475 0.255 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="seam_x_0">
+          <pose>0 0 -0.0001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 5.9 0.0005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.29 0.33 0.34 1</diffuse>
+            <ambient>0.2175 0.2475 0.255 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="seam_x_1">
+          <pose>1 0 -0.0001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 5.9 0.0005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.29 0.33 0.34 1</diffuse>
+            <ambient>0.2175 0.2475 0.255 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="seam_x_2">
+          <pose>2 0 -0.0001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 5.9 0.0005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.29 0.33 0.34 1</diffuse>
+            <ambient>0.2175 0.2475 0.255 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="seam_x_3">
+          <pose>3 0 -0.0001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 5.9 0.0005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.29 0.33 0.34 1</diffuse>
+            <ambient>0.2175 0.2475 0.255 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="seam_y_-2">
+          <pose>0 -2 -0.0001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.9 0.004 0.0005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.29 0.33 0.34 1</diffuse>
+            <ambient>0.2175 0.2475 0.255 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="seam_y_-1">
+          <pose>0 -1 -0.0001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.9 0.004 0.0005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.29 0.33 0.34 1</diffuse>
+            <ambient>0.2175 0.2475 0.255 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="seam_y_0">
+          <pose>0 0 -0.0001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.9 0.004 0.0005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.29 0.33 0.34 1</diffuse>
+            <ambient>0.2175 0.2475 0.255 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="seam_y_1">
+          <pose>0 1 -0.0001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.9 0.004 0.0005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.29 0.33 0.34 1</diffuse>
+            <ambient>0.2175 0.2475 0.255 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="seam_y_2">
+          <pose>0 2 -0.0001 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>7.9 0.004 0.0005</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.29 0.33 0.34 1</diffuse>
+            <ambient>0.2175 0.2475 0.255 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="end_wall_-1">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>-3.96 0 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 6 1.9</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>-3.96 0 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 6 1.9</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.66 0.69 0.69 1</diffuse>
+            <ambient>0.3828 0.4002 0.4002 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.12</metalness>
+                <roughness>0.58</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="end_wall_1">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>3.96 0 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 6 1.9</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>3.96 0 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.08 6 1.9</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.66 0.69 0.69 1</diffuse>
+            <ambient>0.3828 0.4002 0.4002 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.12</metalness>
+                <roughness>0.58</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="north_wall">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 2.96 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8 0.08 1.9</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 2.96 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>8 0.08 1.9</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.66 0.69 0.69 1</diffuse>
+            <ambient>0.3828 0.4002 0.4002 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.12</metalness>
+                <roughness>0.58</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="entrance">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>-2.65 -2.96 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.7 0.08 1.9</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>-2.65 -2.96 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>2.7 0.08 1.9</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>1.875 -2.96 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4.25 0.08 1.9</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>1.875 -2.96 0.95 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>4.25 0.08 1.9</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_2">
+          <pose>-0.775 -2.96 0.925 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.05 0.07 1.85</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_2">
+          <pose>-0.775 -2.96 0.925 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.05 0.07 1.85</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="workbench">
+      <static>true</static>
+      <pose>1.45 0 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0.704 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 1.58 0.052</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0.704 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 1.58 0.052</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>-0.368 -0.738 0.339 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.678</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>-0.368 -0.738 0.339 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.678</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_2">
+          <pose>-0.368 0.738 0.339 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.678</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_2">
+          <pose>-0.368 0.738 0.339 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.678</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_3">
+          <pose>0.368 -0.738 0.339 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.678</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_3">
+          <pose>0.368 -0.738 0.339 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.678</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_4">
+          <pose>0.368 0.738 0.339 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.678</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_4">
+          <pose>0.368 0.738 0.339 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.678</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="computer_desk">
+      <static>true</static>
+      <pose>-2.65 1.68 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0.734 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.3 0.7 0.052</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0.734 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>1.3 0.7 0.052</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>-0.598 -0.298 0.354 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.708</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>-0.598 -0.298 0.354 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.708</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_2">
+          <pose>-0.598 0.298 0.354 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.708</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_2">
+          <pose>-0.598 0.298 0.354 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.708</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_3">
+          <pose>0.598 -0.298 0.354 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.708</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_3">
+          <pose>0.598 -0.298 0.354 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.708</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_4">
+          <pose>0.598 0.298 0.354 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.708</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_4">
+          <pose>0.598 0.298 0.354 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.708</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="computer">
+      <static>true</static>
+      <pose>-2.65 1.8 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0.773 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.12 0.025</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0.773 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.42 0.12 0.025</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>0 0 0.85 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.042 0.045 0.17</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>0 0 0.85 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.042 0.045 0.17</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.68 0.73 0.76 1</diffuse>
+            <ambient>0.3944 0.4234 0.4408 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.92</metalness>
+                <roughness>0.32</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_2">
+          <pose>0 0 1.08 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.045 0.32</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_2">
+          <pose>0 0 1.08 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.55 0.045 0.32</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_3">
+          <pose>0 -0.025 1.08 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.51 0.008 0.28</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_3">
+          <pose>0 -0.025 1.08 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.51 0.008 0.28</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.036 0.17 0.23 1</diffuse>
+            <ambient>0.02088 0.0986 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.65</metalness>
+                <roughness>0.11</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="keyboard">
+          <pose>0 -0.23 0.767 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.32 0.12 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.12 0.14 0.16 1</diffuse>
+            <ambient>0.09 0.105 0.12 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="chair">
+      <static>true</static>
+      <pose>-2.5 0.94 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0.414 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.44 0.44 0.052</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0.414 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.44 0.44 0.052</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>-0.168 -0.168 0.194 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.388</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>-0.168 -0.168 0.194 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.388</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_2">
+          <pose>-0.168 0.168 0.194 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.388</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_2">
+          <pose>-0.168 0.168 0.194 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.388</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_3">
+          <pose>0.168 -0.168 0.194 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.388</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_3">
+          <pose>0.168 -0.168 0.194 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.388</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_4">
+          <pose>0.168 0.168 0.194 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.388</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_4">
+          <pose>0.168 0.168 0.194 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.052 0.052 0.388</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="backrest">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>-2.5 0.72 0.61 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.41 0.05 0.43</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>-2.5 0.72 0.61 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.41 0.05 0.43</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.075 0.085 0.092 1</diffuse>
+            <ambient>0.0435 0.0493 0.05336 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.01</metalness>
+                <roughness>0.83</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="shelves">
+      <static>true</static>
+      <pose>2.9 1.65 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0.055 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0.055 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>0 0 0.46 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>0 0 0.46 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_2">
+          <pose>0 0 0.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_2">
+          <pose>0 0 0.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_3">
+          <pose>0 0 1.34 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_3">
+          <pose>0 0 1.34 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_4">
+          <pose>-0.39 -0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_4">
+          <pose>-0.39 -0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_5">
+          <pose>-0.39 0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_5">
+          <pose>-0.39 0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_6">
+          <pose>0.39 -0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_6">
+          <pose>0.39 -0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_7">
+          <pose>0.39 0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_7">
+          <pose>0.39 0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_8">
+          <pose>0 0 0.57 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.53 0.39 0.18</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_8">
+          <pose>0 0 0.57 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.53 0.39 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_9">
+          <pose>0 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.53 0.39 0.18</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_9">
+          <pose>0 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.53 0.39 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="equipment_rack">
+      <static>true</static>
+      <pose>2.9 -1.85 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0.055 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0.055 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>0 0 0.46 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>0 0 0.46 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_2">
+          <pose>0 0 0.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_2">
+          <pose>0 0 0.9 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_3">
+          <pose>0 0 1.34 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_3">
+          <pose>0 0 1.34 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.84 0.48 0.036</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_4">
+          <pose>-0.39 -0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_4">
+          <pose>-0.39 -0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_5">
+          <pose>-0.39 0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_5">
+          <pose>-0.39 0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_6">
+          <pose>0.39 -0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_6">
+          <pose>0.39 -0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_7">
+          <pose>0.39 0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_7">
+          <pose>0.39 0.21 0.71 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.036 0.036 1.42</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_8">
+          <pose>0 0 0.57 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.53 0.39 0.18</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_8">
+          <pose>0 0 0.57 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.53 0.39 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_9">
+          <pose>0 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.53 0.39 0.18</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_9">
+          <pose>0 0 1.01 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.53 0.39 0.18</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="tool_storage">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>-2.7 -1.78 0.415 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 0.48 0.83</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>-2.7 -1.78 0.415 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.75 0.48 0.83</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>-2.7 -1.529 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.025 0.135</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>-2.7 -1.529 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.025 0.135</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_2">
+          <pose>-2.7 -1.529 0.31 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.025 0.135</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_2">
+          <pose>-2.7 -1.529 0.31 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.025 0.135</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_3">
+          <pose>-2.7 -1.529 0.47 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.025 0.135</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_3">
+          <pose>-2.7 -1.529 0.47 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.025 0.135</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_4">
+          <pose>-2.7 -1.529 0.63 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.025 0.135</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_4">
+          <pose>-2.7 -1.529 0.63 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.64 0.025 0.135</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="charging_station">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>-1.87 0 0.19 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.18 0.62 0.38</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>-1.87 0 0.19 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.18 0.62 0.38</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>-1.772 0 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.014 0.3 0.084</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>-1.772 0 0.15 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.014 0.3 0.084</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.68 0.73 0.76 1</diffuse>
+            <ambient>0.3944 0.4234 0.4408 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.92</metalness>
+                <roughness>0.32</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="parts_tray">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>1.61 0.43 0.736 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28 0.18 0.012</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>1.61 0.43 0.736 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28 0.18 0.012</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>1.61 0.512 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28 0.012 0.035</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>1.61 0.512 0.75 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.28 0.012 0.035</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="pickup_nest">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>1.13 -0.04 0.772 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.024 0.084</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>1.13 -0.04 0.772 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.024 0.084</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.68 0.73 0.76 1</diffuse>
+            <ambient>0.3944 0.4234 0.4408 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.92</metalness>
+                <roughness>0.32</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="placement_nest">
+      <static>true</static>
+      <pose>0 0 0 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>1.19 0.19 0.772 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.024 0.084</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>1.19 0.19 0.772 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.024 0.084</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.68 0.73 0.76 1</diffuse>
+            <ambient>0.3944 0.4234 0.4408 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.92</metalness>
+                <roughness>0.32</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="calibration_block">
+      <static>false</static>
+      <pose>1.13 -0.04 0.837 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.045 0.045 0.045</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.045 0.045 0.045</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.02 0.84 0.56 1</diffuse>
+            <ambient>0.0116 0.4872 0.3248 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.12</metalness>
+                <roughness>0.58</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>0.064</mass>
+          <inertia>
+            <ixx>2.16e-05</ixx>
+            <iyy>2.16e-05</iyy>
+            <izz>2.16e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+    </model>
+    <model name="bottle">
+      <static>false</static>
+      <pose>1.34 -0.47 0.782 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.026</radius>
+              <length>0.102</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.026</radius>
+              <length>0.102</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.16 0.36 0.7 1</diffuse>
+            <ambient>0.0928 0.2088 0.406 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.12</metalness>
+                <roughness>0.58</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>0 0 0.061 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>0 0 0.061 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.02</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <inertial>
+          <pose>0 0 0.0032813701 0 0 0</pose>
+          <mass>0.095</mass>
+          <inertia>
+            <ixx>0.00011153908576949252</ixx>
+            <iyy>0.00011153908576949252</iyy>
+            <izz>3.0883520693819295e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+    </model>
+    <model name="screwdriver">
+      <static>false</static>
+      <pose>1.56 0.08 0.765 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.068</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.014</radius>
+              <length>0.068</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>1 0.48 0.065 1</diffuse>
+            <ambient>0.58 0.2784 0.0377 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.3</metalness>
+                <roughness>0.35</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>0 0 0.0665 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.065</length>
+            </cylinder>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>0 0 0.0665 0 0 0</pose>
+          <geometry>
+            <cylinder>
+              <radius>0.003</radius>
+              <length>0.065</length>
+            </cylinder>
+          </geometry>
+          <material>
+            <diffuse>0.68 0.73 0.76 1</diffuse>
+            <ambient>0.3944 0.4234 0.4408 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.92</metalness>
+                <roughness>0.32</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <inertial>
+          <pose>0 0 0.0027961259 0 0 0</pose>
+          <mass>0.044</mass>
+          <inertia>
+            <ixx>2.6800119573462088e-05</ixx>
+            <iyy>2.6800119573462088e-05</iyy>
+            <izz>4.139018615683174e-06</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+    </model>
+    <model name="wrench">
+      <static>false</static>
+      <pose>1.58 -0.19 0.734 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.091 0.014 0.007</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.091 0.014 0.007</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.68 0.73 0.76 1</diffuse>
+            <ambient>0.3944 0.4234 0.4408 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.92</metalness>
+                <roughness>0.32</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>0.052 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.027 0.028 0.007</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>0.052 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.027 0.028 0.007</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <inertial>
+          <pose>0.019365517 0 0 0 0 0</pose>
+          <mass>0.038</mass>
+          <inertia>
+            <ixx>1.469267816091954e-06</ixx>
+            <iyy>4.1487559873166855e-05</iyy>
+            <izz>4.2646494355925476e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+    </model>
+    <model name="component_box">
+      <static>false</static>
+      <pose>1.62 0.43 0.758 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.078 0.048 0.03</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.078 0.048 0.03</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <inertial>
+          <pose>0 0 0 0 0 0</pose>
+          <mass>0.052</mass>
+          <inertia>
+            <ixx>1.3884e-05</ixx>
+            <iyy>3.0263999999999997e-05</iyy>
+            <izz>3.6348e-05</izz>
+            <ixy>0</ixy>
+            <ixz>0</ixz>
+            <iyz>0</iyz>
+          </inertia>
+        </inertial>
+      </link>
+    </model>
+    <model name="test_instrument">
+      <static>true</static>
+      <pose>1.68 -0.58 0.73 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0.075 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.135 0.15</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0.075 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.24 0.135 0.15</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.17 0.2 0.23 1</diffuse>
+            <ambient>0.0986 0.116 0.1334 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.68</metalness>
+                <roughness>0.37</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="screen">
+          <pose>-0.121 -0.009 0.088 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.085 0.076</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.06 0.2 0.25 1</diffuse>
+            <ambient>0.045 0.15 0.1875 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="trace_0">
+          <pose>-0.122 -0.041 0.072 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.005 0.016 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.06 0.78 0.88 1</diffuse>
+            <ambient>0.045 0.585 0.66 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="trace_1">
+          <pose>-0.122 -0.024 0.082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.005 0.016 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.06 0.78 0.88 1</diffuse>
+            <ambient>0.045 0.585 0.66 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="trace_2">
+          <pose>-0.122 -0.007 0.072 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.005 0.016 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.06 0.78 0.88 1</diffuse>
+            <ambient>0.045 0.585 0.66 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="trace_3">
+          <pose>-0.122 0.01 0.082 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.005 0.016 0.004</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.06 0.78 0.88 1</diffuse>
+            <ambient>0.045 0.585 0.66 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="solder_fixture">
+      <static>true</static>
+      <pose>1.57 0.67 0.73 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0.0065 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.076 0.013</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0.0065 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.12 0.076 0.013</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.075 0.085 0.092 1</diffuse>
+            <ambient>0.0435 0.0493 0.05336 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.01</metalness>
+                <roughness>0.83</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <collision name="collision_1">
+          <pose>0 0 0.016 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.096 0.06 0.003</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_1">
+          <pose>0 0 0.016 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.096 0.06 0.003</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.12 0.21 0.45 1</diffuse>
+            <ambient>0.0696 0.1218 0.261 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.12</metalness>
+                <roughness>0.58</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="ic_0">
+          <pose>-0.031 0 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.011 0.014 0.003</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.08 0.09 0.1 1</diffuse>
+            <ambient>0.06 0.0675 0.075 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="pad_0_0">
+          <pose>-0.031 -0.02 0.018 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.004 0.0008</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.65 0.49 0.2 1</diffuse>
+            <ambient>0.4875 0.3675 0.15 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="pad_0_1">
+          <pose>-0.031 0.02 0.018 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.004 0.0008</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.65 0.49 0.2 1</diffuse>
+            <ambient>0.4875 0.3675 0.15 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="ic_1">
+          <pose>-0.012 0 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.011 0.014 0.003</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.08 0.09 0.1 1</diffuse>
+            <ambient>0.06 0.0675 0.075 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="pad_1_0">
+          <pose>-0.012 -0.02 0.018 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.004 0.0008</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.65 0.49 0.2 1</diffuse>
+            <ambient>0.4875 0.3675 0.15 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="pad_1_1">
+          <pose>-0.012 0.02 0.018 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.004 0.0008</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.65 0.49 0.2 1</diffuse>
+            <ambient>0.4875 0.3675 0.15 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="ic_2">
+          <pose>0.007 0 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.011 0.014 0.003</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.08 0.09 0.1 1</diffuse>
+            <ambient>0.06 0.0675 0.075 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="pad_2_0">
+          <pose>0.007 -0.02 0.018 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.004 0.0008</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.65 0.49 0.2 1</diffuse>
+            <ambient>0.4875 0.3675 0.15 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="pad_2_1">
+          <pose>0.007 0.02 0.018 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.004 0.0008</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.65 0.49 0.2 1</diffuse>
+            <ambient>0.4875 0.3675 0.15 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="ic_3">
+          <pose>0.026 0 0.019 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.011 0.014 0.003</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.08 0.09 0.1 1</diffuse>
+            <ambient>0.06 0.0675 0.075 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="pad_3_0">
+          <pose>0.026 -0.02 0.018 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.004 0.0008</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.65 0.49 0.2 1</diffuse>
+            <ambient>0.4875 0.3675 0.15 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="pad_3_1">
+          <pose>0.026 0.02 0.018 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.004 0.004 0.0008</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.65 0.49 0.2 1</diffuse>
+            <ambient>0.4875 0.3675 0.15 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+    <model name="tool_board">
+      <static>true</static>
+      <pose>-2.7 -1.9 0.83 0 0 0</pose>
+      <link name="solid">
+        <collision name="collision_0">
+          <pose>0 0 0.24 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.76 0.032 0.48</size>
+            </box>
+          </geometry>
+          <surface>
+            <friction>
+              <ode>
+                <mu>0.85</mu>
+                <mu2>0.85</mu2>
+              </ode>
+            </friction>
+            <contact>
+              <ode>
+                <kp>80000</kp>
+                <kd>8</kd>
+              </ode>
+            </contact>
+          </surface>
+        </collision>
+        <visual name="visual_0">
+          <pose>0 0 0.24 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.76 0.032 0.48</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.4 0.46 0.49 1</diffuse>
+            <ambient>0.232 0.2668 0.2842 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.86</metalness>
+                <roughness>0.4</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="shaft_0">
+          <pose>-0.27 0.023 0.23 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.009 0.014 0.17</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.64 0.66 0.67 1</diffuse>
+            <ambient>0.48 0.495 0.5025 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="handle_0">
+          <pose>-0.27 0.025 0.33 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.025 0.067</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.72 0.32 0.06 1</diffuse>
+            <ambient>0.54 0.24 0.045 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="shaft_1">
+          <pose>-0.182 0.023 0.23 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.009 0.014 0.17</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.64 0.66 0.67 1</diffuse>
+            <ambient>0.48 0.495 0.5025 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="handle_1">
+          <pose>-0.182 0.025 0.33 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.025 0.067</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.72 0.32 0.06 1</diffuse>
+            <ambient>0.54 0.24 0.045 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="shaft_2">
+          <pose>-0.094 0.023 0.23 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.009 0.014 0.17</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.64 0.66 0.67 1</diffuse>
+            <ambient>0.48 0.495 0.5025 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="handle_2">
+          <pose>-0.094 0.025 0.33 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.025 0.067</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.72 0.32 0.06 1</diffuse>
+            <ambient>0.54 0.24 0.045 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="shaft_3">
+          <pose>-0.006 0.023 0.23 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.009 0.014 0.17</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.64 0.66 0.67 1</diffuse>
+            <ambient>0.48 0.495 0.5025 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="handle_3">
+          <pose>-0.006 0.025 0.33 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.025 0.067</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.72 0.32 0.06 1</diffuse>
+            <ambient>0.54 0.24 0.045 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="shaft_4">
+          <pose>0.082 0.023 0.23 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.009 0.014 0.17</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.64 0.66 0.67 1</diffuse>
+            <ambient>0.48 0.495 0.5025 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="handle_4">
+          <pose>0.082 0.025 0.33 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.025 0.067</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.72 0.32 0.06 1</diffuse>
+            <ambient>0.54 0.24 0.045 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="shaft_5">
+          <pose>0.17 0.023 0.23 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.009 0.014 0.17</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.64 0.66 0.67 1</diffuse>
+            <ambient>0.48 0.495 0.5025 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="handle_5">
+          <pose>0.17 0.025 0.33 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.025 0.067</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.72 0.32 0.06 1</diffuse>
+            <ambient>0.54 0.24 0.045 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="shaft_6">
+          <pose>0.258 0.023 0.23 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.009 0.014 0.17</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.64 0.66 0.67 1</diffuse>
+            <ambient>0.48 0.495 0.5025 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+        <visual name="handle_6">
+          <pose>0.258 0.025 0.33 0 0 0</pose>
+          <geometry>
+            <box>
+              <size>0.024 0.025 0.067</size>
+            </box>
+          </geometry>
+          <material>
+            <diffuse>0.72 0.32 0.06 1</diffuse>
+            <ambient>0.54 0.24 0.045 1</ambient>
+            <pbr>
+              <metal>
+                <metalness>0.17</metalness>
+                <roughness>0.55</roughness>
+              </metal>
+            </pbr>
+          </material>
+        </visual>
+      </link>
+    </model>
+  </world>
+</sdf>

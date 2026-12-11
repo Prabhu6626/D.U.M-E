@@ -1,0 +1,53 @@
+{
+  "controller_names": [
+    "arm_controller",
+    "hand_controller",
+    "head_controller"
+  ],
+  "arm_controller": {
+    "type": "FollowJointTrajectory",
+    "action_ns": "follow_joint_trajectory",
+    "default": true,
+    "joints": [
+      "shoulder_yaw",
+      "shoulder_pitch",
+      "shoulder_roll",
+      "elbow_flex",
+      "wrist_pitch",
+      "wrist_yaw",
+      "wrist_roll"
+    ]
+  },
+  "hand_controller": {
+    "type": "FollowJointTrajectory",
+    "action_ns": "follow_joint_trajectory",
+    "default": true,
+    "joints": [
+      "thumb_opposition",
+      "thumb_proximal_joint",
+      "thumb_middle_joint",
+      "thumb_distal_joint",
+      "index_proximal_joint",
+      "index_middle_joint",
+      "index_distal_joint",
+      "middle_proximal_joint",
+      "middle_middle_joint",
+      "middle_distal_joint",
+      "ring_proximal_joint",
+      "ring_middle_joint",
+      "ring_distal_joint",
+      "little_proximal_joint",
+      "little_middle_joint",
+      "little_distal_joint"
+    ]
+  },
+  "head_controller": {
+    "type": "FollowJointTrajectory",
+    "action_ns": "follow_joint_trajectory",
+    "default": true,
+    "joints": [
+      "head_pan",
+      "head_tilt"
+    ]
+  }
+}

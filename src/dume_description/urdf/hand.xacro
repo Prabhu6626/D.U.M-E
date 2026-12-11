@@ -1,0 +1,569 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="dume">
+  <link name="palm_link">
+    <visual name="palm_link_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/hand/palm.dae" />
+      </geometry>
+    </visual>
+    <collision name="palm_link_collision_0">
+      <origin xyz="0 0 0.045" rpy="0 0 0" />
+      <geometry>
+        <box size="0.046 0.092 0.09" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.045" />
+      <mass value="0.41" />
+      <inertia ixx="0.0005659366667" iyy="0.0003490466667" izz="0.0003614833333" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="palm_link">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="palm_link_mount" type="fixed">
+    <parent link="tool_flange" />
+    <child link="palm_link" />
+    <origin xyz="0 0 0.016" rpy="0 0 0" />
+  </joint>
+  <link name="tool0" />
+  <joint name="tool0_mount" type="fixed">
+    <parent link="palm_link" />
+    <child link="tool0" />
+    <origin xyz="0.033 0 0.093" rpy="0 0 0" />
+  </joint>
+  <link name="thumb_saddle">
+    <visual name="thumb_saddle_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/hand/opposition.dae" />
+      </geometry>
+    </visual>
+    <collision name="thumb_saddle_collision_0">
+      <origin xyz="0 0 0" rpy="0 1.5707963 0" />
+      <geometry>
+        <cylinder radius="0.011" length="0.018" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.031" />
+      <inertia ixx="1.8755e-06" iyy="1.77475e-06" izz="1.77475e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="thumb_saddle">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="thumb_opposition" type="revolute">
+    <parent link="palm_link" />
+    <child link="thumb_saddle" />
+    <origin xyz="0.033 0.052 0.037" rpy="-0.7 0 0" />
+    <axis xyz="1 0 0" />
+    <limit velocity="0.7" effort="0.8" lower="-0.4" upper="0.85" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <link name="thumb_proximal">
+    <visual name="thumb_proximal_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/thumb_proximal.dae" />
+      </geometry>
+    </visual>
+    <collision name="thumb_proximal_collision_0">
+      <origin xyz="0 0 0.017" rpy="0 0 0" />
+      <geometry>
+        <box size="0.019 0.019 0.034" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.017" />
+      <mass value="0.016796" />
+      <inertia ixx="2.123294333e-06" iyy="2.123294333e-06" izz="1.010559333e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="thumb_proximal">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="thumb_proximal_joint" type="revolute">
+    <parent link="thumb_saddle" />
+    <child link="thumb_proximal" />
+    <origin xyz="0.005 0 0.008" rpy="0 0.65 -1.1" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.42" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <link name="thumb_middle">
+    <visual name="thumb_middle_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/thumb_middle.dae" />
+      </geometry>
+    </visual>
+    <collision name="thumb_middle_collision_0">
+      <origin xyz="0 0 0.0125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.019 0.019 0.025" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.0125" />
+      <mass value="0.01235" />
+      <inertia ixx="1.014758333e-06" iyy="1.014758333e-06" izz="7.430583333e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="thumb_middle">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="thumb_middle_joint" type="revolute">
+    <parent link="thumb_proximal" />
+    <child link="thumb_middle" />
+    <origin xyz="0 0 0.034" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.23" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <link name="thumb_distal">
+    <visual name="thumb_distal_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/thumb_distal.dae" />
+      </geometry>
+    </visual>
+    <collision name="thumb_distal_collision_0">
+      <origin xyz="0 0 0.0105" rpy="0 0 0" />
+      <geometry>
+        <box size="0.019 0.019 0.021" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.0105" />
+      <mass value="0.010374" />
+      <inertia ixx="6.93329e-07" iyy="6.93329e-07" izz="6.24169e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="thumb_distal">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="thumb_distal_joint" type="revolute">
+    <parent link="thumb_middle" />
+    <child link="thumb_distal" />
+    <origin xyz="0 0 0.025" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.23" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <gazebo reference="thumb_distal">
+    <mu1>1.1</mu1>
+    <mu2>1.1</mu2>
+    <kp>45000</kp>
+    <kd>5</kd>
+    <sensor name="thumb_pad" type="contact">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <topic>/dume/contact/thumb</topic>
+      <contact>
+        <collision>thumb_distal_collision_0_collision</collision>
+      </contact>
+    </sensor>
+  </gazebo>
+  <link name="index_proximal">
+    <visual name="index_proximal_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/index_proximal.dae" />
+      </geometry>
+    </visual>
+    <collision name="index_proximal_collision_0">
+      <origin xyz="0 0 0.02" rpy="0 0 0" />
+      <geometry>
+        <box size="0.017 0.017 0.04" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.02" />
+      <mass value="0.01768" />
+      <inertia ixx="2.783126667e-06" iyy="2.783126667e-06" izz="8.515866667e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="index_proximal">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="index_proximal_joint" type="revolute">
+    <parent link="palm_link" />
+    <child link="index_proximal" />
+    <origin xyz="0 0.033 0.088" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.42" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <link name="index_middle">
+    <visual name="index_middle_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/index_middle.dae" />
+      </geometry>
+    </visual>
+    <collision name="index_middle_collision_0">
+      <origin xyz="0 0 0.0125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.017 0.017 0.025" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.0125" />
+      <mass value="0.01105" />
+      <inertia ixx="8.416416667e-07" iyy="8.416416667e-07" izz="5.322416667e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="index_middle">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="index_middle_joint" type="revolute">
+    <parent link="index_proximal" />
+    <child link="index_middle" />
+    <origin xyz="0 0 0.04" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.23" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <link name="index_distal">
+    <visual name="index_distal_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/index_distal.dae" />
+      </geometry>
+    </visual>
+    <collision name="index_distal_collision_0">
+      <origin xyz="0 0 0.01" rpy="0 0 0" />
+      <geometry>
+        <box size="0.017 0.017 0.02" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.01" />
+      <mass value="0.00884" />
+      <inertia ixx="5.075633333e-07" iyy="5.075633333e-07" izz="4.257933333e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="index_distal">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="index_distal_joint" type="revolute">
+    <parent link="index_middle" />
+    <child link="index_distal" />
+    <origin xyz="0 0 0.025" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.23" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <gazebo reference="index_distal">
+    <mu1>1.1</mu1>
+    <mu2>1.1</mu2>
+    <kp>45000</kp>
+    <kd>5</kd>
+    <sensor name="index_pad" type="contact">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <topic>/dume/contact/index</topic>
+      <contact>
+        <collision>index_distal_collision_0_collision</collision>
+      </contact>
+    </sensor>
+  </gazebo>
+  <link name="middle_proximal">
+    <visual name="middle_proximal_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/middle_proximal.dae" />
+      </geometry>
+    </visual>
+    <collision name="middle_proximal_collision_0">
+      <origin xyz="0 0 0.022" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.018 0.044" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.022" />
+      <mass value="0.020591999999999996" />
+      <inertia ixx="3.87816e-06" iyy="3.87816e-06" izz="1.111968e-06" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="middle_proximal">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="middle_proximal_joint" type="revolute">
+    <parent link="palm_link" />
+    <child link="middle_proximal" />
+    <origin xyz="0 0.011 0.088" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.42" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <link name="middle_middle">
+    <visual name="middle_middle_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/middle_middle.dae" />
+      </geometry>
+    </visual>
+    <collision name="middle_middle_collision_0">
+      <origin xyz="0 0 0.014" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.018 0.028" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.014" />
+      <mass value="0.013104" />
+      <inertia ixx="1.209936e-06" iyy="1.209936e-06" izz="7.07616e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="middle_middle">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="middle_middle_joint" type="revolute">
+    <parent link="middle_proximal" />
+    <child link="middle_middle" />
+    <origin xyz="0 0 0.044" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.23" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <link name="middle_distal">
+    <visual name="middle_distal_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/middle_distal.dae" />
+      </geometry>
+    </visual>
+    <collision name="middle_distal_collision_0">
+      <origin xyz="0 0 0.01" rpy="0 0 0" />
+      <geometry>
+        <box size="0.018 0.018 0.02" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.01" />
+      <mass value="0.009359999999999999" />
+      <inertia ixx="5.6472e-07" iyy="5.6472e-07" izz="5.0544e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="middle_distal">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="middle_distal_joint" type="revolute">
+    <parent link="middle_middle" />
+    <child link="middle_distal" />
+    <origin xyz="0 0 0.028" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.23" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <gazebo reference="middle_distal">
+    <mu1>1.1</mu1>
+    <mu2>1.1</mu2>
+    <kp>45000</kp>
+    <kd>5</kd>
+    <sensor name="middle_pad" type="contact">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <topic>/dume/contact/middle</topic>
+      <contact>
+        <collision>middle_distal_collision_0_collision</collision>
+      </contact>
+    </sensor>
+  </gazebo>
+  <link name="ring_proximal">
+    <visual name="ring_proximal_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/ring_proximal.dae" />
+      </geometry>
+    </visual>
+    <collision name="ring_proximal_collision_0">
+      <origin xyz="0 0 0.02" rpy="0 0 0" />
+      <geometry>
+        <box size="0.017 0.017 0.04" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.02" />
+      <mass value="0.01768" />
+      <inertia ixx="2.783126667e-06" iyy="2.783126667e-06" izz="8.515866667e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="ring_proximal">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="ring_proximal_joint" type="revolute">
+    <parent link="palm_link" />
+    <child link="ring_proximal" />
+    <origin xyz="0 -0.011 0.088" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.42" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <link name="ring_middle">
+    <visual name="ring_middle_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/ring_middle.dae" />
+      </geometry>
+    </visual>
+    <collision name="ring_middle_collision_0">
+      <origin xyz="0 0 0.0125" rpy="0 0 0" />
+      <geometry>
+        <box size="0.017 0.017 0.025" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.0125" />
+      <mass value="0.01105" />
+      <inertia ixx="8.416416667e-07" iyy="8.416416667e-07" izz="5.322416667e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="ring_middle">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="ring_middle_joint" type="revolute">
+    <parent link="ring_proximal" />
+    <child link="ring_middle" />
+    <origin xyz="0 0 0.04" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.23" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <link name="ring_distal">
+    <visual name="ring_distal_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/ring_distal.dae" />
+      </geometry>
+    </visual>
+    <collision name="ring_distal_collision_0">
+      <origin xyz="0 0 0.0095" rpy="0 0 0" />
+      <geometry>
+        <box size="0.017 0.017 0.019" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.0095" />
+      <mass value="0.008398" />
+      <inertia ixx="4.548916667e-07" iyy="4.548916667e-07" izz="4.045036667e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="ring_distal">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="ring_distal_joint" type="revolute">
+    <parent link="ring_middle" />
+    <child link="ring_distal" />
+    <origin xyz="0 0 0.025" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.23" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <gazebo reference="ring_distal">
+    <mu1>1.1</mu1>
+    <mu2>1.1</mu2>
+    <kp>45000</kp>
+    <kd>5</kd>
+    <sensor name="ring_pad" type="contact">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <topic>/dume/contact/ring</topic>
+      <contact>
+        <collision>ring_distal_collision_0_collision</collision>
+      </contact>
+    </sensor>
+  </gazebo>
+  <link name="little_proximal">
+    <visual name="little_proximal_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/little_proximal.dae" />
+      </geometry>
+    </visual>
+    <collision name="little_proximal_collision_0">
+      <origin xyz="0 0 0.0165" rpy="0 0 0" />
+      <geometry>
+        <box size="0.015 0.015 0.033" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.0165" />
+      <mass value="0.01287" />
+      <inertia ixx="1.409265e-06" iyy="1.409265e-06" izz="4.82625e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="little_proximal">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="little_proximal_joint" type="revolute">
+    <parent link="palm_link" />
+    <child link="little_proximal" />
+    <origin xyz="0 -0.033 0.088" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.42" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <link name="little_middle">
+    <visual name="little_middle_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/little_middle.dae" />
+      </geometry>
+    </visual>
+    <collision name="little_middle_collision_0">
+      <origin xyz="0 0 0.0105" rpy="0 0 0" />
+      <geometry>
+        <box size="0.015 0.015 0.021" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.0105" />
+      <mass value="0.008190000000000001" />
+      <inertia ixx="4.54545e-07" iyy="4.54545e-07" izz="3.07125e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="little_middle">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="little_middle_joint" type="revolute">
+    <parent link="little_proximal" />
+    <child link="little_middle" />
+    <origin xyz="0 0 0.033" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.23" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <link name="little_distal">
+    <visual name="little_distal_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/fingers/little_distal.dae" />
+      </geometry>
+    </visual>
+    <collision name="little_distal_collision_0">
+      <origin xyz="0 0 0.0085" rpy="0 0 0" />
+      <geometry>
+        <box size="0.015 0.015 0.017" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.0085" />
+      <mass value="0.0066300000000000005" />
+      <inertia ixx="2.83985e-07" iyy="2.83985e-07" izz="2.48625e-07" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="little_distal">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="little_distal_joint" type="revolute">
+    <parent link="little_middle" />
+    <child link="little_distal" />
+    <origin xyz="0 0 0.021" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.85" effort="0.23" lower="0" upper="1.32" />
+    <dynamics damping="0.012" friction="0.001" />
+  </joint>
+  <gazebo reference="little_distal">
+    <mu1>1.1</mu1>
+    <mu2>1.1</mu2>
+    <kp>45000</kp>
+    <kd>5</kd>
+    <sensor name="little_pad" type="contact">
+      <always_on>true</always_on>
+      <update_rate>100</update_rate>
+      <topic>/dume/contact/little</topic>
+      <contact>
+        <collision>little_distal_collision_0_collision</collision>
+      </contact>
+    </sensor>
+  </gazebo>
+</robot>

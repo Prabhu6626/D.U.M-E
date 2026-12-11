@@ -1,0 +1,9 @@
+{
+  "w":"drive 0.12 0", "s":"drive -0.12 0", "a":"drive 0.07 0.28", "d":"drive 0.07 -0.28",
+  "q":"drive 0 0.32", "e":"drive 0 -0.32", "x":"cancel", " ":"estop", "+":"faster", "-":"slower",
+  "KEY_UP":"jog 0.025 0 0", "KEY_DOWN":"jog -0.025 0 0", "KEY_LEFT":"move arm left", "KEY_RIGHT":"move arm right",
+  "KEY_PPAGE":"move arm up", "KEY_NPAGE":"move arm down", "KEY_HOME":"arm home", "r":"arm ready",
+  "o":"open hand", "c":"close hand", "1":"use power grasp", "2":"use pinch grasp", "3":"use precision grasp",
+  "4":"use three-finger grasp", "5":"release", "f":"follow me", "h":"return home", "t":"record teaching",
+  "p":"pause", "u":"resume", "ESC":"cancel", "v":"stop recording unrated"
+}

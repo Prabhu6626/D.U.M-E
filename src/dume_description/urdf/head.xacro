@@ -1,0 +1,125 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="dume">
+  <link name="mast_link">
+    <visual name="mast_link_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/head/extrusion.dae" />
+      </geometry>
+    </visual>
+    <collision name="mast_link_collision_0">
+      <origin xyz="0 0 0.195" rpy="0 0 0" />
+      <geometry>
+        <box size="0.061 0.064 0.39" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.195" />
+      <mass value="0.82" />
+      <inertia ixx="0.01067339333" iyy="0.01064776833" izz="0.0005341616667" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="mast_link">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="mast_link_mount" type="fixed">
+    <parent link="body_link" />
+    <child link="mast_link" />
+    <origin xyz="-0.148 0.094 0.282" rpy="0 0 0" />
+  </joint>
+  <link name="neck_link">
+    <visual name="neck_link_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/head/azimuth_yoke.dae" />
+      </geometry>
+    </visual>
+    <collision name="neck_link_collision_0">
+      <origin xyz="0 0 0.016" rpy="0 0 0" />
+      <geometry>
+        <box size="0.084 0.137 0.058" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.016" />
+      <mass value="0.36" />
+      <inertia ixx="0.00066399" iyy="0.0003126" izz="0.00077475" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="neck_link">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="head_pan" type="revolute">
+    <parent link="mast_link" />
+    <child link="neck_link" />
+    <origin xyz="0 0 0.404" rpy="0 0 0" />
+    <axis xyz="0 0 1" />
+    <limit velocity="0.65" effort="4.0" lower="-2.1" upper="2.1" />
+    <dynamics damping="0.1" friction="0.001" />
+  </joint>
+  <link name="head_link">
+    <visual name="head_link_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/head/triview.dae" />
+      </geometry>
+    </visual>
+    <collision name="head_link_collision_0">
+      <origin xyz="0.012 0 0" rpy="0 0 0" />
+      <geometry>
+        <box size="0.12 0.206 0.086" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0.012 0 0" />
+      <mass value="0.59" />
+      <inertia ixx="0.002450073333" iyy="0.001071636667" izz="0.002794436667" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="head_link">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="head_tilt" type="revolute">
+    <parent link="neck_link" />
+    <child link="head_link" />
+    <origin xyz="0 0 0.053" rpy="0 0 0" />
+    <axis xyz="0 1 0" />
+    <limit velocity="0.65" effort="4.0" lower="-0.55" upper="1.05" />
+    <dynamics damping="0.1" friction="0.001" />
+  </joint>
+  <link name="camera_link" />
+  <joint name="camera_link_mount" type="fixed">
+    <parent link="head_link" />
+    <child link="camera_link" />
+    <origin xyz="0.076 0 0.005" rpy="0 0 0" />
+  </joint>
+  <link name="camera_optical_frame" />
+  <joint name="camera_optical_frame_mount" type="fixed">
+    <parent link="camera_link" />
+    <child link="camera_optical_frame" />
+    <origin xyz="0 0 0" rpy="-1.5707963 0 -1.5707963" />
+  </joint>
+  <link name="laser_link">
+    <visual name="laser_link_assembly">
+      <geometry>
+        <mesh filename="package://dume_description/assets/meshes/sensors/lidar.dae" />
+      </geometry>
+    </visual>
+    <collision name="laser_link_collision_0">
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <cylinder radius="0.034" length="0.042" />
+      </geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0" />
+      <mass value="0.19" />
+      <inertia ixx="8.284e-05" iyy="8.284e-05" izz="0.00010982" ixy="0" ixz="0" iyz="0" />
+    </inertial>
+  </link>
+  <gazebo reference="laser_link">
+    <selfCollide>true</selfCollide>
+  </gazebo>
+  <joint name="laser_link_mount" type="fixed">
+    <parent link="base_link" />
+    <child link="laser_link" />
+    <origin xyz="0.246 0 0.193" rpy="0 0 0" />
+  </joint>
+</robot>

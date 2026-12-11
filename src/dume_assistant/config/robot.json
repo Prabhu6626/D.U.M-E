@@ -1,0 +1,450 @@
+{
+  "joints": {
+    "base": [
+      "front_left_wheel_joint",
+      "front_right_wheel_joint",
+      "rear_left_wheel_joint",
+      "rear_right_wheel_joint"
+    ],
+    "arm": [
+      "shoulder_yaw",
+      "shoulder_pitch",
+      "shoulder_roll",
+      "elbow_flex",
+      "wrist_pitch",
+      "wrist_yaw",
+      "wrist_roll"
+    ],
+    "head": [
+      "head_pan",
+      "head_tilt"
+    ],
+    "hand": [
+      "thumb_opposition",
+      "thumb_proximal_joint",
+      "thumb_middle_joint",
+      "thumb_distal_joint",
+      "index_proximal_joint",
+      "index_middle_joint",
+      "index_distal_joint",
+      "middle_proximal_joint",
+      "middle_middle_joint",
+      "middle_distal_joint",
+      "ring_proximal_joint",
+      "ring_middle_joint",
+      "ring_distal_joint",
+      "little_proximal_joint",
+      "little_middle_joint",
+      "little_distal_joint"
+    ]
+  },
+  "limits": {
+    "front_left_wheel_joint": {
+      "lower": null,
+      "upper": null,
+      "velocity": 6.0,
+      "effort": 14.0,
+      "acceleration": 8.0
+    },
+    "front_right_wheel_joint": {
+      "lower": null,
+      "upper": null,
+      "velocity": 6.0,
+      "effort": 14.0,
+      "acceleration": 8.0
+    },
+    "rear_left_wheel_joint": {
+      "lower": null,
+      "upper": null,
+      "velocity": 6.0,
+      "effort": 14.0,
+      "acceleration": 8.0
+    },
+    "rear_right_wheel_joint": {
+      "lower": null,
+      "upper": null,
+      "velocity": 6.0,
+      "effort": 14.0,
+      "acceleration": 8.0
+    },
+    "head_pan": {
+      "lower": -2.1,
+      "upper": 2.1,
+      "velocity": 0.65,
+      "effort": 4.0,
+      "acceleration": 1.2
+    },
+    "head_tilt": {
+      "lower": -0.55,
+      "upper": 1.05,
+      "velocity": 0.65,
+      "effort": 4.0,
+      "acceleration": 1.2
+    },
+    "shoulder_yaw": {
+      "lower": -2.65,
+      "upper": 2.65,
+      "velocity": 0.65,
+      "effort": 68.0,
+      "acceleration": 0.75
+    },
+    "shoulder_pitch": {
+      "lower": -1.45,
+      "upper": 1.45,
+      "velocity": 0.62,
+      "effort": 72.0,
+      "acceleration": 0.7
+    },
+    "shoulder_roll": {
+      "lower": -1.15,
+      "upper": 1.15,
+      "velocity": 0.65,
+      "effort": 54.0,
+      "acceleration": 0.75
+    },
+    "elbow_flex": {
+      "lower": -2.58,
+      "upper": 0.08,
+      "velocity": 0.74,
+      "effort": 42.0,
+      "acceleration": 0.86
+    },
+    "wrist_pitch": {
+      "lower": -1.22,
+      "upper": 1.22,
+      "velocity": 0.9,
+      "effort": 10.0,
+      "acceleration": 1.2
+    },
+    "wrist_yaw": {
+      "lower": -1.2,
+      "upper": 1.2,
+      "velocity": 0.9,
+      "effort": 8.0,
+      "acceleration": 1.2
+    },
+    "wrist_roll": {
+      "lower": -2.9,
+      "upper": 2.9,
+      "velocity": 1.0,
+      "effort": 6.0,
+      "acceleration": 1.4
+    },
+    "thumb_opposition": {
+      "lower": -0.4,
+      "upper": 0.85,
+      "velocity": 0.7,
+      "effort": 0.8,
+      "acceleration": 1.2
+    },
+    "thumb_proximal_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.42,
+      "acceleration": 1.4
+    },
+    "thumb_middle_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.23,
+      "acceleration": 1.4
+    },
+    "thumb_distal_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.23,
+      "acceleration": 1.4
+    },
+    "index_proximal_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.42,
+      "acceleration": 1.4
+    },
+    "index_middle_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.23,
+      "acceleration": 1.4
+    },
+    "index_distal_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.23,
+      "acceleration": 1.4
+    },
+    "middle_proximal_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.42,
+      "acceleration": 1.4
+    },
+    "middle_middle_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.23,
+      "acceleration": 1.4
+    },
+    "middle_distal_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.23,
+      "acceleration": 1.4
+    },
+    "ring_proximal_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.42,
+      "acceleration": 1.4
+    },
+    "ring_middle_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.23,
+      "acceleration": 1.4
+    },
+    "ring_distal_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.23,
+      "acceleration": 1.4
+    },
+    "little_proximal_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.42,
+      "acceleration": 1.4
+    },
+    "little_middle_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.23,
+      "acceleration": 1.4
+    },
+    "little_distal_joint": {
+      "lower": 0,
+      "upper": 1.32,
+      "velocity": 0.85,
+      "effort": 0.23,
+      "acceleration": 1.4
+    }
+  },
+  "poses": {
+    "arm": {
+      "home": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "safe": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rest": [
+        0,
+        -0.08,
+        0,
+        -0.12,
+        0.05,
+        0,
+        0
+      ],
+      "ready": [
+        0,
+        0.17,
+        0,
+        -0.7,
+        -0.16,
+        0,
+        0
+      ],
+      "reach": [
+        0,
+        0.65,
+        0,
+        -1.65,
+        -0.24,
+        0,
+        0
+      ],
+      "pick": [
+        0,
+        0.88,
+        0,
+        -1.02,
+        0.46,
+        0,
+        0
+      ],
+      "place": [
+        0.28,
+        0.72,
+        0,
+        -1.09,
+        0.3,
+        0,
+        0.1
+      ],
+      "inspection": [
+        0.25,
+        -0.12,
+        -0.08,
+        -1.1,
+        -0.33,
+        0.2,
+        0.12
+      ]
+    },
+    "hand": {
+      "open": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "release": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fist": [
+        0.55,
+        0.6076,
+        0.713,
+        0.6696000000000001,
+        0.98,
+        1.15,
+        1.08,
+        0.98,
+        1.15,
+        1.08,
+        0.98,
+        1.15,
+        1.08,
+        0.98,
+        1.15,
+        1.08
+      ],
+      "power": [
+        0.55,
+        0.5332,
+        0.6076,
+        0.5084,
+        0.86,
+        0.98,
+        0.82,
+        0.86,
+        0.98,
+        0.82,
+        0.86,
+        0.98,
+        0.82,
+        0.86,
+        0.98,
+        0.82
+      ],
+      "pinch": [
+        0.55,
+        0.41540000000000005,
+        0.33480000000000004,
+        0.2976,
+        0.67,
+        0.54,
+        0.48,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "precision": [
+        0.55,
+        0.2666,
+        0.2976,
+        0.22319999999999998,
+        0.43,
+        0.48,
+        0.36,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "three_finger": [
+        0.55,
+        0.434,
+        0.48360000000000003,
+        0.3596,
+        0.7,
+        0.78,
+        0.58,
+        0.7,
+        0.78,
+        0.58,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  }
+}

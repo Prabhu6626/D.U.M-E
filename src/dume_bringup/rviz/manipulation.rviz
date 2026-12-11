@@ -1,0 +1,108 @@
+{
+  "Panels": [
+    {
+      "Class": "rviz_common/Displays",
+      "Name": "Displays"
+    }
+  ],
+  "Visualization Manager": {
+    "Class": "",
+    "Global Options": {
+      "Fixed Frame": "odom",
+      "Background Color": "35; 39; 42",
+      "Frame Rate": 30
+    },
+    "Displays": [
+      {
+        "Name": "Floor grid",
+        "Class": "rviz_default_plugins/Grid",
+        "Enabled": true,
+        "Cell Size": 0.25
+      },
+      {
+        "Name": "Robot",
+        "Class": "rviz_default_plugins/RobotModel",
+        "Enabled": true,
+        "Description Source": "Topic",
+        "Description Topic": {
+          "Value": "/robot_description",
+          "Durability Policy": "Transient Local",
+          "Reliability Policy": "Reliable"
+        }
+      },
+      {
+        "Name": "State and safety",
+        "Class": "rviz_default_plugins/Marker",
+        "Enabled": true,
+        "Topic": {
+          "Value": "/dume/status_marker",
+          "Reliability Policy": "Best Effort",
+          "Durability Policy": "Volatile",
+          "History Policy": "Keep Last",
+          "Depth": 5
+        }
+      },
+      {
+        "Name": "Planned trajectory",
+        "Class": "moveit_rviz_plugin/Trajectory",
+        "Enabled": true,
+        "Robot Description": "robot_description",
+        "Trajectory Topic": "/display_planned_path"
+      },
+      {
+        "Name": "Collision scene",
+        "Class": "moveit_rviz_plugin/PlanningScene",
+        "Enabled": true,
+        "Planning Scene Topic": "/monitored_planning_scene",
+        "Robot Description": "robot_description"
+      },
+      {
+        "Name": "End effector goal",
+        "Class": "rviz_default_plugins/Pose",
+        "Enabled": true,
+        "Topic": {
+          "Value": "/dume/arm/target",
+          "Reliability Policy": "Best Effort",
+          "Durability Policy": "Volatile",
+          "History Policy": "Keep Last",
+          "Depth": 5
+        }
+      },
+      {
+        "Name": "Observed block",
+        "Class": "rviz_default_plugins/PointStamped",
+        "Enabled": true,
+        "Radius": 0.023,
+        "Topic": {
+          "Value": "/dume/objects/calibration_block",
+          "Reliability Policy": "Best Effort",
+          "Durability Policy": "Volatile",
+          "History Policy": "Keep Last",
+          "Depth": 5
+        }
+      }
+    ],
+    "Tools": [
+      {
+        "Class": "rviz_default_plugins/Interact"
+      },
+      {
+        "Class": "rviz_default_plugins/MoveCamera"
+      }
+    ],
+    "Views": {
+      "Current": {
+        "Class": "rviz_default_plugins/Orbit",
+        "Target Frame": "base_footprint",
+        "Distance": 2.6,
+        "Pitch": 0.42,
+        "Yaw": 0.82,
+        "Focal Point": {
+          "X": 0.0,
+          "Y": 0.0,
+          "Z": 0.48
+        }
+      }
+    }
+  }
+}

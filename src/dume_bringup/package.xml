@@ -1,0 +1,29 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package format="3">
+  <name>dume_bringup</name>
+  <version>0.1.0</version>
+  <description>Robot launch lifecycle and engineering views.</description>
+  <maintainer email="maintainers@example.invalid">D.U.M-E contributors</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ament_index_python</exec_depend>
+  <exec_depend>launch</exec_depend>
+  <exec_depend>launch_ros</exec_depend>
+  <exec_depend>python3-yaml</exec_depend>
+  <exec_depend>xacro</exec_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>robot_state_publisher</exec_depend>
+  <exec_depend>rviz2</exec_depend>
+  <exec_depend>moveit_ros_visualization</exec_depend>
+  <exec_depend>controller_manager</exec_depend>
+  <exec_depend>dume_assistant</exec_depend>
+  <exec_depend>dume_description</exec_depend>
+  <exec_depend>dume_simulation</exec_depend>
+  <exec_depend>dume_motion_planning</exec_depend>
+  <exec_depend>dume_control</exec_depend>
+  <exec_depend>dume_navigation</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

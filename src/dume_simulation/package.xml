@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package format="3">
+  <name>dume_simulation</name>
+  <version>0.1.0</version>
+  <description>Physical workshop, prop registry and transport bridges.</description>
+  <maintainer email="maintainers@example.invalid">D.U.M-E contributors</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>ros_gz_sim</exec_depend>
+  <exec_depend>ros_gz_bridge</exec_depend>
+  <exec_depend>ros_gz_interfaces</exec_depend>
+  <exec_depend>sensor_msgs</exec_depend>
+  <exec_depend>rosgraph_msgs</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

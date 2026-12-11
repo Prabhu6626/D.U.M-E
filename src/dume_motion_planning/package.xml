@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<package format="3">
+  <name>dume_motion_planning</name>
+  <version>0.1.0</version>
+  <description>Semantic groups, collision scene and trajectory planning.</description>
+  <maintainer email="maintainers@example.invalid">D.U.M-E contributors</maintainer>
+  <license>MIT</license>
+  <buildtool_depend>ament_cmake</buildtool_depend>
+  <exec_depend>moveit_ros_move_group</exec_depend>
+  <exec_depend>moveit_kinematics</exec_depend>
+  <exec_depend>moveit_planners_ompl</exec_depend>
+  <exec_depend>moveit_simple_controller_manager</exec_depend>
+  <exec_depend>dume_description</exec_depend>
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

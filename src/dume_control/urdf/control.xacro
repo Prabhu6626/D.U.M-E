@@ -1,0 +1,303 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="dume">
+  <ros2_control name="GazeboSystem" type="system">
+    <hardware>
+      <plugin>gz_ros2_control/GazeboSimSystem</plugin>
+    </hardware>
+    <joint name="front_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-6.0</param>
+        <param name="max">6.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="front_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-6.0</param>
+        <param name="max">6.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rear_left_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-6.0</param>
+        <param name="max">6.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="rear_right_wheel_joint">
+      <command_interface name="velocity">
+        <param name="min">-6.0</param>
+        <param name="max">6.0</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shoulder_yaw">
+      <command_interface name="position">
+        <param name="min">-2.65</param>
+        <param name="max">2.65</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shoulder_pitch">
+      <command_interface name="position">
+        <param name="min">-1.45</param>
+        <param name="max">1.45</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="shoulder_roll">
+      <command_interface name="position">
+        <param name="min">-1.15</param>
+        <param name="max">1.15</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="elbow_flex">
+      <command_interface name="position">
+        <param name="min">-2.58</param>
+        <param name="max">0.08</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="wrist_pitch">
+      <command_interface name="position">
+        <param name="min">-1.22</param>
+        <param name="max">1.22</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="wrist_yaw">
+      <command_interface name="position">
+        <param name="min">-1.2</param>
+        <param name="max">1.2</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="wrist_roll">
+      <command_interface name="position">
+        <param name="min">-2.9</param>
+        <param name="max">2.9</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="head_pan">
+      <command_interface name="position">
+        <param name="min">-2.1</param>
+        <param name="max">2.1</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="head_tilt">
+      <command_interface name="position">
+        <param name="min">-0.55</param>
+        <param name="max">1.05</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="thumb_opposition">
+      <command_interface name="effort">
+        <param name="min">-0.8</param>
+        <param name="max">0.8</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="thumb_proximal_joint">
+      <command_interface name="effort">
+        <param name="min">-0.42</param>
+        <param name="max">0.42</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="thumb_middle_joint">
+      <command_interface name="effort">
+        <param name="min">-0.23</param>
+        <param name="max">0.23</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="thumb_distal_joint">
+      <command_interface name="effort">
+        <param name="min">-0.23</param>
+        <param name="max">0.23</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="index_proximal_joint">
+      <command_interface name="effort">
+        <param name="min">-0.42</param>
+        <param name="max">0.42</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="index_middle_joint">
+      <command_interface name="effort">
+        <param name="min">-0.23</param>
+        <param name="max">0.23</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="index_distal_joint">
+      <command_interface name="effort">
+        <param name="min">-0.23</param>
+        <param name="max">0.23</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="middle_proximal_joint">
+      <command_interface name="effort">
+        <param name="min">-0.42</param>
+        <param name="max">0.42</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="middle_middle_joint">
+      <command_interface name="effort">
+        <param name="min">-0.23</param>
+        <param name="max">0.23</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="middle_distal_joint">
+      <command_interface name="effort">
+        <param name="min">-0.23</param>
+        <param name="max">0.23</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="ring_proximal_joint">
+      <command_interface name="effort">
+        <param name="min">-0.42</param>
+        <param name="max">0.42</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="ring_middle_joint">
+      <command_interface name="effort">
+        <param name="min">-0.23</param>
+        <param name="max">0.23</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="ring_distal_joint">
+      <command_interface name="effort">
+        <param name="min">-0.23</param>
+        <param name="max">0.23</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="little_proximal_joint">
+      <command_interface name="effort">
+        <param name="min">-0.42</param>
+        <param name="max">0.42</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="little_middle_joint">
+      <command_interface name="effort">
+        <param name="min">-0.23</param>
+        <param name="max">0.23</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+    <joint name="little_distal_joint">
+      <command_interface name="effort">
+        <param name="min">-0.23</param>
+        <param name="max">0.23</param>
+      </command_interface>
+      <state_interface name="position">
+        <param name="initial_value">0.0</param>
+      </state_interface>
+      <state_interface name="velocity" />
+    </joint>
+  </ros2_control>
+  <gazebo>
+    <plugin filename="libgz_ros2_control-system.so" name="gz_ros2_control::GazeboSimROS2ControlPlugin">
+      <parameters>$(find dume_control)/config/controllers.yaml</parameters>
+    </plugin>
+  </gazebo>
+</robot>
